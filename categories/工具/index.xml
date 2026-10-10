@@ -65,10 +65,10 @@
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">content/posts/publish-html-as-blog-post/
-├── index.zh-cn.md      # 文章正文
-└── demo.html           # AI 生成的 HTML，原样保存，不做任何修改
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">content/posts/publish-html-as-blog-post/
+</span></span><span class="line"><span class="cl">├── index.zh-cn.md      # 文章正文
+</span></span><span class="line"><span class="cl">└── demo.html           # AI 生成的 HTML，原样保存，不做任何修改
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>与 <code>index.zh-cn.md</code> 同目录的所有文件都会成为这个页面的<strong>资源（page resources）</strong>，随文章一起发布。HTML 文件不需要改后缀、不需要剥掉 <code>&lt;head&gt;</code>、不需要把 CSS 内联化。</p>
 <h3 id="在正文中调用">在正文中调用</h3>
@@ -77,8 +77,8 @@
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown">{{<span class="p">&lt;</span> <span class="nt">rawhtml</span> <span class="err">&#34;</span><span class="na">demo</span><span class="err">.</span><span class="na">html</span><span class="err">&#34;</span> <span class="p">&gt;</span>}}
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">{{<span class="p">&lt;</span> <span class="nt">rawhtml</span> <span class="err">&#34;</span><span class="na">demo</span><span class="err">.</span><span class="na">html</span><span class="err">&#34;</span> <span class="p">&gt;</span>}}
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>下面是本篇文章自带的一个真实示例：示例内部可以点击交互，右下角的图标按钮可以打开完整页面。</p>
 <div class="rawhtml-embed">
@@ -134,8 +134,8 @@
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">https://leoyim.cn/publish-html-as-blog-post/demo.html
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">https://leoyim.cn/publish-html-as-blog-post/demo.html
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>相对路径引用的图片、字体等资源都能正常工作，因为它们和 HTML 在同一目录下一起发布。</p>
 <h2 id="方式二raw-布局让-html-就是文章本身">方式二：raw 布局，让 HTML 就是文章本身</h2>
@@ -164,26 +164,26 @@
 </span><span class="lnt">19
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-html" data-lang="html">---
-title: &#34;一份交互式报告&#34;
-date: 2026-09-22T14:00:00+08:00
-layout: &#34;raw&#34;
-summary: &#34;这里是列表页显示的摘要，因为正文是 HTML，Hugo 自动生成的摘要通常不可读，建议手写。&#34;
-hiddenFromSearch: true
----
-
-<span class="cp">&lt;!DOCTYPE html&gt;</span>
-<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&#34;zh-CN&#34;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&#34;utf-8&#34;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>一份交互式报告<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="c">/* 你/ AI 自己的全局样式 */</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
-    <span class="c">&lt;!-- 整个页面的内容 --&gt;</span>
-<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl">---
+</span></span><span class="line"><span class="cl">title: &#34;一份交互式报告&#34;
+</span></span><span class="line"><span class="cl">date: 2026-09-22T14:00:00+08:00
+</span></span><span class="line"><span class="cl">layout: &#34;raw&#34;
+</span></span><span class="line"><span class="cl">summary: &#34;这里是列表页显示的摘要，因为正文是 HTML，Hugo 自动生成的摘要通常不可读，建议手写。&#34;
+</span></span><span class="line"><span class="cl">hiddenFromSearch: true
+</span></span><span class="line"><span class="cl">---
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">&lt;!DOCTYPE html&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&#34;zh-CN&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&#34;utf-8&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>一份交互式报告<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="c">/* 你/ AI 自己的全局样式 */</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 整个页面的内容 --&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>要点：</p>
 <ul>
@@ -199,8 +199,8 @@ hiddenFromSearch: true
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">static/html/tool.html  →  https://leoyim.cn/html/tool.html
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">static/html/tool.html  →  https://leoyim.cn/html/tool.html
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p><code>static/</code> 下的文件会被原样复制到站点根目录，零配置。适合&quot;临时给别人看一个页面&quot;的场景。</p>
 <h2 id="注意事项">注意事项</h2>
@@ -253,8 +253,8 @@ hiddenFromSearch: true
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">C:\Users\&lt;用户名&gt;\AppData\Local\Packages\...
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">C:\Users\&lt;用户名&gt;\AppData\Local\Packages\...
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>对于系统盘容量有限的开发机器来说，将 WSL 迁移到其他磁盘（如 E 盘）是一个非常合理的选择。</p>
 <p>本文记录一次完整的迁移过程，包括：</p>
@@ -274,8 +274,8 @@ hiddenFromSearch: true
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">ext4.vhdx
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ext4.vhdx
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>常见占用来源：</p>
 <ul>
@@ -294,9 +294,9 @@ hiddenFromSearch: true
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">C盘容量有限
-E盘容量充足
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">C盘容量有限
+</span></span><span class="line"><span class="cl">E盘容量充足
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>因此决定迁移。</p>
 <hr>
@@ -307,8 +307,8 @@ E盘容量充足
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>例如：</p>
 <div class="highlight"><div class="chroma">
@@ -317,9 +317,9 @@ E盘容量充足
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">NAME      STATE    VERSION
-Ubuntu    Running  2
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">NAME      STATE    VERSION
+</span></span><span class="line"><span class="cl">Ubuntu    Running  2
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>确认：</p>
 <ul>
@@ -334,8 +334,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="第二步导出-ubuntu">第二步：导出 Ubuntu</h2>
@@ -345,8 +345,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>导出发行版：</p>
 <div class="highlight"><div class="chroma">
@@ -354,8 +354,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">06</span><span class="p">-</span><span class="n">17</span><span class="p">.</span><span class="n">tar</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="mf">2026</span><span class="p">-</span><span class="mf">06</span><span class="p">-</span><span class="mf">17</span><span class="p">.</span><span class="py">tar</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>导出完成后确认文件存在：</p>
 <div class="highlight"><div class="chroma">
@@ -363,8 +363,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>应该看到：</p>
 <div class="highlight"><div class="chroma">
@@ -372,8 +372,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">Ubuntu-2026-06-17.tar
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Ubuntu-2026-06-17.tar
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="第三步注销旧发行版">第三步：注销旧发行版</h2>
@@ -383,8 +383,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>此操作会：</p>
 <ul>
@@ -397,8 +397,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Ubuntu 应该已经消失。</p>
 <hr>
@@ -409,8 +409,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>目录结构：</p>
 <div class="highlight"><div class="chroma">
@@ -422,12 +422,12 @@ Ubuntu    Running  2
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">E:
-├─WSL
-│  └─Ubuntu
-└─WSL_Backup
-   └─Ubuntu-2026-06-17.tar
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">E:
+</span></span><span class="line"><span class="cl">├─WSL
+</span></span><span class="line"><span class="cl">│  └─Ubuntu
+</span></span><span class="line"><span class="cl">└─WSL_Backup
+</span></span><span class="line"><span class="cl">   └─Ubuntu-2026-06-17.tar
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="第五步重新导入到-e-盘">第五步：重新导入到 E 盘</h2>
@@ -438,8 +438,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">06</span><span class="p">-</span><span class="n">17</span><span class="p">.</span><span class="n">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="mf">2026</span><span class="p">-</span><span class="mf">06</span><span class="p">-</span><span class="mf">17</span><span class="p">.</span><span class="py">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="mf">2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>参数说明：</p>
 <table>
@@ -477,9 +477,9 @@ Ubuntu    Running  2
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">参数错误
-错误代码: Wsl/E_INVALIDARG
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">参数错误
+</span></span><span class="line"><span class="cl">错误代码: Wsl/E_INVALIDARG
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>原因：命令格式错误。</p>
 <p>例如：</p>
@@ -488,8 +488,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">06</span><span class="p">-</span><span class="n">17</span><span class="p">.</span><span class="n">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="mf">2026</span><span class="p">-</span><span class="mf">06</span><span class="p">-</span><span class="mf">17</span><span class="p">.</span><span class="py">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="mf">2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>少了安装目录参数。</p>
 <p>正确格式必须是：</p>
@@ -498,8 +498,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">名称</span> <span class="n">安装目录</span> <span class="n">tar文件</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="err">名称</span> <span class="err">安装目录</span> <span class="n">tar</span><span class="err">文件</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="验证迁移是否成功">验证迁移是否成功</h2>
@@ -509,8 +509,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>例如：</p>
 <div class="highlight"><div class="chroma">
@@ -519,9 +519,9 @@ Ubuntu    Running  2
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">NAME      STATE    VERSION
-Ubuntu    Stopped  2
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">NAME      STATE    VERSION
+</span></span><span class="line"><span class="cl">Ubuntu    Stopped  2
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>启动：</p>
 <div class="highlight"><div class="chroma">
@@ -529,8 +529,8 @@ Ubuntu    Stopped  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>进入系统后：</p>
 <div class="highlight"><div class="chroma">
@@ -539,9 +539,9 @@ Ubuntu    Stopped  2
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">whoami
-<span class="nb">pwd</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">whoami
+</span></span><span class="line"><span class="cl"><span class="nb">pwd</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果能够正常进入：</p>
 <div class="highlight"><div class="chroma">
@@ -549,8 +549,8 @@ Ubuntu    Stopped  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">/home/&lt;user&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/home/&lt;user&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明系统已经恢复。</p>
 <hr>
@@ -563,10 +563,10 @@ Ubuntu    Stopped  2
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">不存在具有所提供名称的分发
-
-WSL_E_DISTRO_NOT_FOUND
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">不存在具有所提供名称的分发
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">WSL_E_DISTRO_NOT_FOUND
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>出现原因通常是：</p>
 <ul>
@@ -580,8 +580,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果能够正常进入系统，说明 WSL 本身没问题，仅仅是 Terminal 配置失效。</p>
 <p>解决办法：删除旧 Profile，重新创建：</p>
@@ -590,8 +590,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">wsl.exe -d Ubuntu
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">wsl.exe -d Ubuntu
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>即可。</p>
 <hr>
@@ -602,8 +602,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">WSL_E_NOT_A_LINUX_DISTRO
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">WSL_E_NOT_A_LINUX_DISTRO
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>原因：导入的 tar 文件并不是 Linux RootFS。</p>
 <p>WSL 要求导入的内容必须包含：</p>
@@ -615,11 +615,11 @@ WSL_E_DISTRO_NOT_FOUND
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">/etc
-/usr
-/bin
-/lib
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/etc
+</span></span><span class="line"><span class="cl">/usr
+</span></span><span class="line"><span class="cl">/bin
+</span></span><span class="line"><span class="cl">/lib
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>检查方法：</p>
 <div class="highlight"><div class="chroma">
@@ -627,8 +627,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">tar</span> <span class="n">-tf</span> <span class="n">Ubuntu</span><span class="p">.</span><span class="n">tar</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">tar</span> <span class="n">-tf</span> <span class="n">Ubuntu</span><span class="p">.</span><span class="py">tar</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>正常情况应看到：</p>
 <div class="highlight"><div class="chroma">
@@ -639,11 +639,11 @@ WSL_E_DISTRO_NOT_FOUND
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">etc/
-usr/
-bin/
-lib/
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">etc/
+</span></span><span class="line"><span class="cl">usr/
+</span></span><span class="line"><span class="cl">bin/
+</span></span><span class="line"><span class="cl">lib/
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果看到：</p>
 <div class="highlight"><div class="chroma">
@@ -653,10 +653,10 @@ lib/
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">Users/
-Desktop/
-Documents/
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Users/
+</span></span><span class="line"><span class="cl">Desktop/
+</span></span><span class="line"><span class="cl">Documents/
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明导出的文件不是 Linux 根文件系统，需要重新导出。</p>
 <hr>
@@ -667,8 +667,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>查看：</p>
 <div class="highlight"><div class="chroma">
@@ -676,8 +676,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>应该能看到：</p>
 <div class="highlight"><div class="chroma">
@@ -685,8 +685,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">ext4.vhdx
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ext4.vhdx
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>例如：</p>
 <div class="highlight"><div class="chroma">
@@ -694,8 +694,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">ext4.vhdx 19GB
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ext4.vhdx 19GB
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明 Linux 文件系统已经位于 E 盘。</p>
 <hr>
@@ -709,11 +709,11 @@ Documents/
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">python3 --version
-node --version
-git --version
-docker --version
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">python3 --version
+</span></span><span class="line"><span class="cl">node --version
+</span></span><span class="line"><span class="cl">git --version
+</span></span><span class="line"><span class="cl">docker --version
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>以及：</p>
 <div class="highlight"><div class="chroma">
@@ -721,8 +721,8 @@ docker --version
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">ls ~
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ls ~
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>确认：</p>
 <ul>
@@ -739,8 +739,8 @@ docker --version
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>可能看到：</p>
 <div class="highlight"><div class="chroma">
@@ -749,9 +749,9 @@ docker --version
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">docker-desktop
-docker-desktop-data
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">docker-desktop
+</span></span><span class="line"><span class="cl">docker-desktop-data
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>很多时候真正占空间的是：</p>
 <div class="highlight"><div class="chroma">
@@ -759,8 +759,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">docker-desktop-data
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">docker-desktop-data
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>其占用甚至可能超过 Ubuntu 本身。</p>
 <p>迁移 Ubuntu 不会自动迁移 Docker 数据，需要单独处理 Docker 存储位置。</p>
@@ -777,13 +777,13 @@ docker-desktop-data
 </span><span class="lnt">6
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">E:
-└─WSL
-   ├─Ubuntu
-   ├─Debian
-   ├─Arch
-   └─Docker
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">E:
+</span></span><span class="line"><span class="cl">└─WSL
+</span></span><span class="line"><span class="cl">   ├─Ubuntu
+</span></span><span class="line"><span class="cl">   ├─Debian
+</span></span><span class="line"><span class="cl">   ├─Arch
+</span></span><span class="line"><span class="cl">   └─Docker
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>方便后续管理多个 Linux 环境。</p>
 <hr>
@@ -802,16 +802,16 @@ docker-desktop-data
 </span><span class="lnt">9
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
-
-<span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="n">tar</span>
-
-<span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
-
-<span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
-
-<span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="n">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="py">tar</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="py">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="mf">2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>验证：</p>
 <div class="highlight"><div class="chroma">
@@ -819,8 +819,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果能够正常进入系统，并且：</p>
 <div class="highlight"><div class="chroma">
@@ -828,8 +828,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">E:\WSL\Ubuntu\ext4.vhdx
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">E:\WSL\Ubuntu\ext4.vhdx
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>已经生成，则说明迁移成功。</p>
 <p>最终结果：</p>

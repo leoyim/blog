@@ -987,10 +987,10 @@ flowchart TD
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">content/posts/publish-html-as-blog-post/
-├── index.zh-cn.md      # 文章正文
-└── demo.html           # AI 生成的 HTML，原样保存，不做任何修改
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">content/posts/publish-html-as-blog-post/
+</span></span><span class="line"><span class="cl">├── index.zh-cn.md      # 文章正文
+</span></span><span class="line"><span class="cl">└── demo.html           # AI 生成的 HTML，原样保存，不做任何修改
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>与 <code>index.zh-cn.md</code> 同目录的所有文件都会成为这个页面的<strong>资源（page resources）</strong>，随文章一起发布。HTML 文件不需要改后缀、不需要剥掉 <code>&lt;head&gt;</code>、不需要把 CSS 内联化。</p>
 <h3 id="在正文中调用">在正文中调用</h3>
@@ -999,8 +999,8 @@ flowchart TD
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown">{{<span class="p">&lt;</span> <span class="nt">rawhtml</span> <span class="err">&#34;</span><span class="na">demo</span><span class="err">.</span><span class="na">html</span><span class="err">&#34;</span> <span class="p">&gt;</span>}}
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">{{<span class="p">&lt;</span> <span class="nt">rawhtml</span> <span class="err">&#34;</span><span class="na">demo</span><span class="err">.</span><span class="na">html</span><span class="err">&#34;</span> <span class="p">&gt;</span>}}
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>下面是本篇文章自带的一个真实示例：示例内部可以点击交互，右下角的图标按钮可以打开完整页面。</p>
 <div class="rawhtml-embed">
@@ -1056,8 +1056,8 @@ flowchart TD
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">https://leoyim.cn/publish-html-as-blog-post/demo.html
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">https://leoyim.cn/publish-html-as-blog-post/demo.html
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>相对路径引用的图片、字体等资源都能正常工作，因为它们和 HTML 在同一目录下一起发布。</p>
 <h2 id="方式二raw-布局让-html-就是文章本身">方式二：raw 布局，让 HTML 就是文章本身</h2>
@@ -1086,26 +1086,26 @@ flowchart TD
 </span><span class="lnt">19
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-html" data-lang="html">---
-title: &#34;一份交互式报告&#34;
-date: 2026-09-22T14:00:00+08:00
-layout: &#34;raw&#34;
-summary: &#34;这里是列表页显示的摘要，因为正文是 HTML，Hugo 自动生成的摘要通常不可读，建议手写。&#34;
-hiddenFromSearch: true
----
-
-<span class="cp">&lt;!DOCTYPE html&gt;</span>
-<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&#34;zh-CN&#34;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&#34;utf-8&#34;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>一份交互式报告<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="c">/* 你/ AI 自己的全局样式 */</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
-    <span class="c">&lt;!-- 整个页面的内容 --&gt;</span>
-<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl">---
+</span></span><span class="line"><span class="cl">title: &#34;一份交互式报告&#34;
+</span></span><span class="line"><span class="cl">date: 2026-09-22T14:00:00+08:00
+</span></span><span class="line"><span class="cl">layout: &#34;raw&#34;
+</span></span><span class="line"><span class="cl">summary: &#34;这里是列表页显示的摘要，因为正文是 HTML，Hugo 自动生成的摘要通常不可读，建议手写。&#34;
+</span></span><span class="line"><span class="cl">hiddenFromSearch: true
+</span></span><span class="line"><span class="cl">---
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">&lt;!DOCTYPE html&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&#34;zh-CN&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&#34;utf-8&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>一份交互式报告<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="c">/* 你/ AI 自己的全局样式 */</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 整个页面的内容 --&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>要点：</p>
 <ul>
@@ -1121,8 +1121,8 @@ hiddenFromSearch: true
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">static/html/tool.html  →  https://leoyim.cn/html/tool.html
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">static/html/tool.html  →  https://leoyim.cn/html/tool.html
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p><code>static/</code> 下的文件会被原样复制到站点根目录，零配置。适合&quot;临时给别人看一个页面&quot;的场景。</p>
 <h2 id="注意事项">注意事项</h2>
@@ -1195,8 +1195,8 @@ hiddenFromSearch: true
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li>部署到命名空间 <code>tekton-pipelines</code> 与 <code>tekton-pipelines-resolvers</code></li>
@@ -1218,10 +1218,10 @@ hiddenFromSearch: true
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">tkn version
-<span class="c1"># Client version: 0.45.0</span>
-<span class="c1"># Pipeline version: v1.6.0</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tkn version
+</span></span><span class="line"><span class="cl"><span class="c1"># Client version: 0.45.0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Pipeline version: v1.6.0</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="4-五项验收验证全部通过-">4. 五项验收验证（全部通过 ✅）</h2>
 <table>
@@ -1274,12 +1274,12 @@ hiddenFromSearch: true
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines <span class="se">\
-</span><span class="se"></span>  --type<span class="o">=</span>json <span class="se">\
-</span><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
-
-kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  --type<span class="o">=</span>json <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启后 Task 立即恢复正常。</p>
 <p><strong>教训</strong>：遇到 <code>place-scripts</code> 拉取 busybox 失败，不要去改 Task 写法，要从控制器 <code>-shell-image</code> 入手。</p>
@@ -1291,8 +1291,8 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f https://github.com/tektoncd/dashboard/releases/download/v0.71.0/release.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f https://github.com/tektoncd/dashboard/releases/download/v0.71.0/release.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li>部署到 <code>tekton-pipelines</code>，Service 名为 <code>tekton-dashboard</code>，端口 <code>9097</code></li>
@@ -1304,8 +1304,8 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>浏览器访问 <strong>http://localhost:9097</strong> 即可看到 Pipeline / Task / TaskRun 等资源的图形界面。若转发随终端会话断开，重跑上面那条命令即可恢复。</p>
 <h2 id="7-示例流水线-demo-pipeline体现价值">7. 示例流水线 demo-pipeline（体现价值）</h2>
@@ -1316,9 +1316,9 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback">git-clone  →  analyze-repo  →  report-summary
- (Catalog)      (自定义)          (自定义)
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">git-clone  →  analyze-repo  →  report-summary
+</span></span><span class="line"><span class="cl"> (Catalog)      (自定义)          (自定义)
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li><strong>clone</strong>：直接复用 Tekton Catalog 官方 <code>git-clone</code> Task，把仓库克隆进 Workspace</li>
@@ -1367,25 +1367,25 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 </span><span class="lnt">18
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 部署核心组件</span>
-kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
-
-<span class="c1"># 查看 Tekton Pod</span>
-kubectl get pods -n tekton-pipelines -o wide
-
-<span class="c1"># tkn 查询</span>
-tkn task list
-tkn pipelinerun list
-tkn pipelinerun logs &lt;name&gt;
-
-<span class="c1"># 修复 cgr.dev 镜像问题</span>
-kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
-</span><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
-kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
-
-<span class="c1"># Dashboard 端口转发</span>
-kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 部署核心组件</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 Tekton Pod</span>
+</span></span><span class="line"><span class="cl">kubectl get pods -n tekton-pipelines -o wide
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># tkn 查询</span>
+</span></span><span class="line"><span class="cl">tkn task list
+</span></span><span class="line"><span class="cl">tkn pipelinerun list
+</span></span><span class="line"><span class="cl">tkn pipelinerun logs &lt;name&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 修复 cgr.dev 镜像问题</span>
+</span></span><span class="line"><span class="cl">kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
+</span></span><span class="line"><span class="cl">kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Dashboard 端口转发</span>
+</span></span><span class="line"><span class="cl">kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="9-后续可扩展方向">9. 后续可扩展方向</h2>
 <ul>
@@ -1448,11 +1448,11 @@ kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl get pods -n tekton-pipelines -o wide
-kubectl get ns
-kubectl config current-context      <span class="c1"># 应为 docker-desktop</span>
-kubectl get nodes
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get pods -n tekton-pipelines -o wide
+</span></span><span class="line"><span class="cl">kubectl get ns
+</span></span><span class="line"><span class="cl">kubectl config current-context      <span class="c1"># 应为 docker-desktop</span>
+</span></span><span class="line"><span class="cl">kubectl get nodes
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="102-一键恢复脚本--wsl2-迁移">10.2 一键恢复脚本 + WSL2 迁移</h3>
 <p>裸 <code>kubectl apply</code> 远程 URL 的方案，一旦集群被硬重置就一切归零。因此把恢复流程固化为脚本，并迁入 WSL2 Ubuntu（跑 kubectl 比走 <code>/mnt/d</code> 更快）：</p>
@@ -1472,11 +1472,11 @@ kubectl get nodes
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># WSL2 终端</span>
-<span class="nb">cd</span> ~/tekton
-bash tekton-install.sh     <span class="c1"># 集群被硬重置时一键还原（平时可跳过，纯验证用）</span>
-bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，浏览器开 http://localhost:9097</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># WSL2 终端</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> ~/tekton
+</span></span><span class="line"><span class="cl">bash tekton-install.sh     <span class="c1"># 集群被硬重置时一键还原（平时可跳过，纯验证用）</span>
+</span></span><span class="line"><span class="cl">bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，浏览器开 http://localhost:9097</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>注意：Dashboard 默认是<strong>只读部署</strong>（见 10.3），<code>tekton-install.sh</code> 目前只还原「能看」，如需界面可写，恢复后再跑 10.3 的两步。</p>
@@ -1526,36 +1526,36 @@ bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，
 </span><span class="lnt">29
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f - <span class="s">&lt;&lt;&#39;EOF&#39;
-</span><span class="s">apiVersion: rbac.authorization.k8s.io/v1
-</span><span class="s">kind: ClusterRole
-</span><span class="s">metadata:
-</span><span class="s">  name: tekton-dashboard-edit
-</span><span class="s">rules:
-</span><span class="s">  - apiGroups: [&#34;tekton.dev&#34;]
-</span><span class="s">    resources: [&#34;*&#34;]
-</span><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
-</span><span class="s">  - apiGroups: [&#34;&#34;]
-</span><span class="s">    resources: [&#34;pods&#34;,&#34;pods/log&#34;,&#34;configmaps&#34;,&#34;secrets&#34;,&#34;persistentvolumeclaims&#34;,&#34;services&#34;]
-</span><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
-</span><span class="s">  - apiGroups: [&#34;batch&#34;]
-</span><span class="s">    resources: [&#34;jobs&#34;]
-</span><span class="s">    verbs: [&#34;*&#34;]
-</span><span class="s">---
-</span><span class="s">apiVersion: rbac.authorization.k8s.io/v1
-</span><span class="s">kind: ClusterRoleBinding
-</span><span class="s">metadata:
-</span><span class="s">  name: tekton-dashboard-edit-binding
-</span><span class="s">roleRef:
-</span><span class="s">  apiGroup: rbac.authorization.k8s.io
-</span><span class="s">  kind: ClusterRole
-</span><span class="s">  name: tekton-dashboard-edit
-</span><span class="s">subjects:
-</span><span class="s">  - kind: ServiceAccount
-</span><span class="s">    name: tekton-dashboard
-</span><span class="s">    namespace: tekton-pipelines
-</span><span class="s">EOF</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f - <span class="s">&lt;&lt;&#39;EOF&#39;
+</span></span></span><span class="line"><span class="cl"><span class="s">apiVersion: rbac.authorization.k8s.io/v1
+</span></span></span><span class="line"><span class="cl"><span class="s">kind: ClusterRole
+</span></span></span><span class="line"><span class="cl"><span class="s">metadata:
+</span></span></span><span class="line"><span class="cl"><span class="s">  name: tekton-dashboard-edit
+</span></span></span><span class="line"><span class="cl"><span class="s">rules:
+</span></span></span><span class="line"><span class="cl"><span class="s">  - apiGroups: [&#34;tekton.dev&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    resources: [&#34;*&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">  - apiGroups: [&#34;&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    resources: [&#34;pods&#34;,&#34;pods/log&#34;,&#34;configmaps&#34;,&#34;secrets&#34;,&#34;persistentvolumeclaims&#34;,&#34;services&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">  - apiGroups: [&#34;batch&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    resources: [&#34;jobs&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    verbs: [&#34;*&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">---
+</span></span></span><span class="line"><span class="cl"><span class="s">apiVersion: rbac.authorization.k8s.io/v1
+</span></span></span><span class="line"><span class="cl"><span class="s">kind: ClusterRoleBinding
+</span></span></span><span class="line"><span class="cl"><span class="s">metadata:
+</span></span></span><span class="line"><span class="cl"><span class="s">  name: tekton-dashboard-edit-binding
+</span></span></span><span class="line"><span class="cl"><span class="s">roleRef:
+</span></span></span><span class="line"><span class="cl"><span class="s">  apiGroup: rbac.authorization.k8s.io
+</span></span></span><span class="line"><span class="cl"><span class="s">  kind: ClusterRole
+</span></span></span><span class="line"><span class="cl"><span class="s">  name: tekton-dashboard-edit
+</span></span></span><span class="line"><span class="cl"><span class="s">subjects:
+</span></span></span><span class="line"><span class="cl"><span class="s">  - kind: ServiceAccount
+</span></span></span><span class="line"><span class="cl"><span class="s">    name: tekton-dashboard
+</span></span></span><span class="line"><span class="cl"><span class="s">    namespace: tekton-pipelines
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>② 把 <code>--read-only=true</code> 改为 <code>false</code> 并重启：</p>
 <div class="highlight"><div class="chroma">
@@ -1565,10 +1565,10 @@ bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl patch deployment tekton-dashboard -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
-</span><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/8&#34;,&#34;value&#34;:&#34;--read-only=false&#34;}]&#39;</span>
-kubectl rollout restart deployment/tekton-dashboard -n tekton-pipelines
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch deployment tekton-dashboard -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/8&#34;,&#34;value&#34;:&#34;--read-only=false&#34;}]&#39;</span>
+</span></span><span class="line"><span class="cl">kubectl rollout restart deployment/tekton-dashboard -n tekton-pipelines
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>刷新 http://localhost:9097，Read Only 提示消失即生效。该改动存于 etcd，Pod 重启不丢；但<strong>集群被硬重置后会回来</strong>，届时需要重跑这两步（或把它并进 <code>tekton-install.sh</code>）。</p>
 <h3 id="104-demo-pipelineyaml-重建">10.4 demo-pipeline.yaml 重建</h3>
@@ -1580,9 +1580,9 @@ kubectl rollout restart deployment/tekton-dashboard -n tekton-pipelines
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
-kubectl apply -f demo-pipeline.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -f demo-pipeline.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="附录关键经验教训清单">附录：关键经验教训清单</h2>
 <ul>
@@ -1619,13 +1619,13 @@ kubectl apply -f demo-pipeline.yaml
 </span><span class="lnt">6
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback">Jenkins (插件暴露 /prometheus)
-       │ jvm_* + vm_* 指标
-       ▼
-Prometheus  (按 metrics_path 抓取，多实例靠 label 区分)
-       ▼
-Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Jenkins (插件暴露 /prometheus)
+</span></span><span class="line"><span class="cl">       │ jvm_* + vm_* 指标
+</span></span><span class="line"><span class="cl">       ▼
+</span></span><span class="line"><span class="cl">Prometheus  (按 metrics_path 抓取，多实例靠 label 区分)
+</span></span><span class="line"><span class="cl">       ▼
+</span></span><span class="line"><span class="cl">Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li><strong>指标来源</strong>：Jenkins 安装 Prometheus metrics 插件后，在 <code>/prometheus</code> 端点暴露 <code>jvm_*</code>（JVM JMX 指标，内存/GC/线程/类加载）与 <code>vm_*</code>（Dropwizard VM 指标，CPU/FD/uptime/heap 比率）两族指标。两者都带 <code>instance</code> 标签，可合并使用。</li>
@@ -1942,14 +1942,14 @@ Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
 </span><span class="lnt">7
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="nt">scrape_configs</span><span class="p">:</span><span class="w">
-</span><span class="w">  </span>- <span class="nt">job_name</span><span class="p">:</span><span class="w"> </span><span class="l">jenkins</span><span class="w">
-</span><span class="w">    </span><span class="nt">metrics_path</span><span class="p">:</span><span class="w"> </span><span class="l">/prometheus</span><span class="w">
-</span><span class="w">    </span><span class="nt">static_configs</span><span class="p">:</span><span class="w">
-</span><span class="w">      </span>- <span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;jenkins-1:8080&#39;</span><span class="p">]</span><span class="w">
-</span><span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w">
-</span><span class="w">          </span><span class="nt">instance</span><span class="p">:</span><span class="w"> </span><span class="l">jks1</span><span class="w">
-</span></code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">scrape_configs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">job_name</span><span class="p">:</span><span class="w"> </span><span class="l">jenkins</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">metrics_path</span><span class="p">:</span><span class="w"> </span><span class="l">/prometheus</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">static_configs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;jenkins-1:8080&#39;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">instance</span><span class="p">:</span><span class="w"> </span><span class="l">jks1</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>多实例（同一 <code>metrics_path</code>，靠 <code>instance</code> label 区分）：</p>
 <div class="highlight"><div class="chroma">
@@ -1966,17 +1966,17 @@ Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
 </span><span class="lnt">10
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="nt">scrape_configs</span><span class="p">:</span><span class="w">
-</span><span class="w">  </span>- <span class="nt">job_name</span><span class="p">:</span><span class="w"> </span><span class="l">jenkins</span><span class="w">
-</span><span class="w">    </span><span class="nt">metrics_path</span><span class="p">:</span><span class="w"> </span><span class="l">/prometheus</span><span class="w">
-</span><span class="w">    </span><span class="nt">static_configs</span><span class="p">:</span><span class="w">
-</span><span class="w">      </span>- <span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;jenkins-1:8080&#39;</span><span class="p">]</span><span class="w">
-</span><span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w">
-</span><span class="w">          </span><span class="nt">instance</span><span class="p">:</span><span class="w"> </span><span class="l">jks1</span><span class="w">
-</span><span class="w">      </span>- <span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;jenkins-2:8080&#39;</span><span class="p">]</span><span class="w">
-</span><span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w">
-</span><span class="w">          </span><span class="nt">instance</span><span class="p">:</span><span class="w"> </span><span class="l">jks2</span><span class="w">
-</span></code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">scrape_configs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">job_name</span><span class="p">:</span><span class="w"> </span><span class="l">jenkins</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">metrics_path</span><span class="p">:</span><span class="w"> </span><span class="l">/prometheus</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">static_configs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;jenkins-1:8080&#39;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">instance</span><span class="p">:</span><span class="w"> </span><span class="l">jks1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;jenkins-2:8080&#39;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">labels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">instance</span><span class="p">:</span><span class="w"> </span><span class="l">jks2</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>也可用 <code>relabel_configs</code> 把 <code>__address__</code> 重写为业务名做 <code>instance</code>。</p>
@@ -2191,8 +2191,8 @@ Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">C:\Users\&lt;用户名&gt;\AppData\Local\Packages\...
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">C:\Users\&lt;用户名&gt;\AppData\Local\Packages\...
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>对于系统盘容量有限的开发机器来说，将 WSL 迁移到其他磁盘（如 E 盘）是一个非常合理的选择。</p>
 <p>本文记录一次完整的迁移过程，包括：</p>
@@ -2212,8 +2212,8 @@ Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">ext4.vhdx
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ext4.vhdx
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>常见占用来源：</p>
 <ul>
@@ -2232,9 +2232,9 @@ Grafana  (数据源 = Prometheus；模板变量 $instance 切换实例)
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">C盘容量有限
-E盘容量充足
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">C盘容量有限
+</span></span><span class="line"><span class="cl">E盘容量充足
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>因此决定迁移。</p>
 <hr>
@@ -2245,8 +2245,8 @@ E盘容量充足
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>例如：</p>
 <div class="highlight"><div class="chroma">
@@ -2255,9 +2255,9 @@ E盘容量充足
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">NAME      STATE    VERSION
-Ubuntu    Running  2
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">NAME      STATE    VERSION
+</span></span><span class="line"><span class="cl">Ubuntu    Running  2
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>确认：</p>
 <ul>
@@ -2272,8 +2272,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="第二步导出-ubuntu">第二步：导出 Ubuntu</h2>
@@ -2283,8 +2283,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>导出发行版：</p>
 <div class="highlight"><div class="chroma">
@@ -2292,8 +2292,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">06</span><span class="p">-</span><span class="n">17</span><span class="p">.</span><span class="n">tar</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="mf">2026</span><span class="p">-</span><span class="mf">06</span><span class="p">-</span><span class="mf">17</span><span class="p">.</span><span class="py">tar</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>导出完成后确认文件存在：</p>
 <div class="highlight"><div class="chroma">
@@ -2301,8 +2301,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>应该看到：</p>
 <div class="highlight"><div class="chroma">
@@ -2310,8 +2310,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">Ubuntu-2026-06-17.tar
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Ubuntu-2026-06-17.tar
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="第三步注销旧发行版">第三步：注销旧发行版</h2>
@@ -2321,8 +2321,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>此操作会：</p>
 <ul>
@@ -2335,8 +2335,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>Ubuntu 应该已经消失。</p>
 <hr>
@@ -2347,8 +2347,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>目录结构：</p>
 <div class="highlight"><div class="chroma">
@@ -2360,12 +2360,12 @@ Ubuntu    Running  2
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">E:
-├─WSL
-│  └─Ubuntu
-└─WSL_Backup
-   └─Ubuntu-2026-06-17.tar
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">E:
+</span></span><span class="line"><span class="cl">├─WSL
+</span></span><span class="line"><span class="cl">│  └─Ubuntu
+</span></span><span class="line"><span class="cl">└─WSL_Backup
+</span></span><span class="line"><span class="cl">   └─Ubuntu-2026-06-17.tar
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="第五步重新导入到-e-盘">第五步：重新导入到 E 盘</h2>
@@ -2376,8 +2376,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">06</span><span class="p">-</span><span class="n">17</span><span class="p">.</span><span class="n">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="mf">2026</span><span class="p">-</span><span class="mf">06</span><span class="p">-</span><span class="mf">17</span><span class="p">.</span><span class="py">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="mf">2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>参数说明：</p>
 <table>
@@ -2415,9 +2415,9 @@ Ubuntu    Running  2
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">参数错误
-错误代码: Wsl/E_INVALIDARG
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">参数错误
+</span></span><span class="line"><span class="cl">错误代码: Wsl/E_INVALIDARG
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>原因：命令格式错误。</p>
 <p>例如：</p>
@@ -2426,8 +2426,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="n">2026</span><span class="p">-</span><span class="n">06</span><span class="p">-</span><span class="n">17</span><span class="p">.</span><span class="n">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">-</span><span class="mf">2026</span><span class="p">-</span><span class="mf">06</span><span class="p">-</span><span class="mf">17</span><span class="p">.</span><span class="py">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="mf">2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>少了安装目录参数。</p>
 <p>正确格式必须是：</p>
@@ -2436,8 +2436,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">名称</span> <span class="n">安装目录</span> <span class="n">tar文件</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="err">名称</span> <span class="err">安装目录</span> <span class="n">tar</span><span class="err">文件</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
 <h2 id="验证迁移是否成功">验证迁移是否成功</h2>
@@ -2447,8 +2447,8 @@ Ubuntu    Running  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>例如：</p>
 <div class="highlight"><div class="chroma">
@@ -2457,9 +2457,9 @@ Ubuntu    Running  2
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">NAME      STATE    VERSION
-Ubuntu    Stopped  2
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">NAME      STATE    VERSION
+</span></span><span class="line"><span class="cl">Ubuntu    Stopped  2
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>启动：</p>
 <div class="highlight"><div class="chroma">
@@ -2467,8 +2467,8 @@ Ubuntu    Stopped  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>进入系统后：</p>
 <div class="highlight"><div class="chroma">
@@ -2477,9 +2477,9 @@ Ubuntu    Stopped  2
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">whoami
-<span class="nb">pwd</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">whoami
+</span></span><span class="line"><span class="cl"><span class="nb">pwd</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果能够正常进入：</p>
 <div class="highlight"><div class="chroma">
@@ -2487,8 +2487,8 @@ Ubuntu    Stopped  2
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">/home/&lt;user&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/home/&lt;user&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明系统已经恢复。</p>
 <hr>
@@ -2501,10 +2501,10 @@ Ubuntu    Stopped  2
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">不存在具有所提供名称的分发
-
-WSL_E_DISTRO_NOT_FOUND
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">不存在具有所提供名称的分发
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">WSL_E_DISTRO_NOT_FOUND
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>出现原因通常是：</p>
 <ul>
@@ -2518,8 +2518,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果能够正常进入系统，说明 WSL 本身没问题，仅仅是 Terminal 配置失效。</p>
 <p>解决办法：删除旧 Profile，重新创建：</p>
@@ -2528,8 +2528,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">wsl.exe -d Ubuntu
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">wsl.exe -d Ubuntu
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>即可。</p>
 <hr>
@@ -2540,8 +2540,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">WSL_E_NOT_A_LINUX_DISTRO
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">WSL_E_NOT_A_LINUX_DISTRO
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>原因：导入的 tar 文件并不是 Linux RootFS。</p>
 <p>WSL 要求导入的内容必须包含：</p>
@@ -2553,11 +2553,11 @@ WSL_E_DISTRO_NOT_FOUND
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">/etc
-/usr
-/bin
-/lib
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/etc
+</span></span><span class="line"><span class="cl">/usr
+</span></span><span class="line"><span class="cl">/bin
+</span></span><span class="line"><span class="cl">/lib
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>检查方法：</p>
 <div class="highlight"><div class="chroma">
@@ -2565,8 +2565,8 @@ WSL_E_DISTRO_NOT_FOUND
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">tar</span> <span class="n">-tf</span> <span class="n">Ubuntu</span><span class="p">.</span><span class="n">tar</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">tar</span> <span class="n">-tf</span> <span class="n">Ubuntu</span><span class="p">.</span><span class="py">tar</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>正常情况应看到：</p>
 <div class="highlight"><div class="chroma">
@@ -2577,11 +2577,11 @@ WSL_E_DISTRO_NOT_FOUND
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">etc/
-usr/
-bin/
-lib/
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">etc/
+</span></span><span class="line"><span class="cl">usr/
+</span></span><span class="line"><span class="cl">bin/
+</span></span><span class="line"><span class="cl">lib/
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果看到：</p>
 <div class="highlight"><div class="chroma">
@@ -2591,10 +2591,10 @@ lib/
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">Users/
-Desktop/
-Documents/
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Users/
+</span></span><span class="line"><span class="cl">Desktop/
+</span></span><span class="line"><span class="cl">Documents/
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明导出的文件不是 Linux 根文件系统，需要重新导出。</p>
 <hr>
@@ -2605,8 +2605,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>查看：</p>
 <div class="highlight"><div class="chroma">
@@ -2614,8 +2614,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">dir </span><span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>应该能看到：</p>
 <div class="highlight"><div class="chroma">
@@ -2623,8 +2623,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">ext4.vhdx
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ext4.vhdx
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>例如：</p>
 <div class="highlight"><div class="chroma">
@@ -2632,8 +2632,8 @@ Documents/
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">ext4.vhdx 19GB
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ext4.vhdx 19GB
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明 Linux 文件系统已经位于 E 盘。</p>
 <hr>
@@ -2647,11 +2647,11 @@ Documents/
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">python3 --version
-node --version
-git --version
-docker --version
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">python3 --version
+</span></span><span class="line"><span class="cl">node --version
+</span></span><span class="line"><span class="cl">git --version
+</span></span><span class="line"><span class="cl">docker --version
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>以及：</p>
 <div class="highlight"><div class="chroma">
@@ -2659,8 +2659,8 @@ docker --version
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">ls ~
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ls ~
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>确认：</p>
 <ul>
@@ -2677,8 +2677,8 @@ docker --version
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>可能看到：</p>
 <div class="highlight"><div class="chroma">
@@ -2687,9 +2687,9 @@ docker --version
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">docker-desktop
-docker-desktop-data
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">docker-desktop
+</span></span><span class="line"><span class="cl">docker-desktop-data
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>很多时候真正占空间的是：</p>
 <div class="highlight"><div class="chroma">
@@ -2697,8 +2697,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">docker-desktop-data
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">docker-desktop-data
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>其占用甚至可能超过 Ubuntu 本身。</p>
 <p>迁移 Ubuntu 不会自动迁移 Docker 数据，需要单独处理 Docker 存储位置。</p>
@@ -2715,13 +2715,13 @@ docker-desktop-data
 </span><span class="lnt">6
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">E:
-└─WSL
-   ├─Ubuntu
-   ├─Debian
-   ├─Arch
-   └─Docker
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">E:
+</span></span><span class="line"><span class="cl">└─WSL
+</span></span><span class="line"><span class="cl">   ├─Ubuntu
+</span></span><span class="line"><span class="cl">   ├─Debian
+</span></span><span class="line"><span class="cl">   ├─Arch
+</span></span><span class="line"><span class="cl">   └─Docker
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>方便后续管理多个 Linux 环境。</p>
 <hr>
@@ -2740,16 +2740,16 @@ docker-desktop-data
 </span><span class="lnt">9
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
-
-<span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="n">tar</span>
-
-<span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
-
-<span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
-
-<span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="n">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="py">tar</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Ubuntu</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">mkdir</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Ubuntu</span> <span class="n">E:</span><span class="p">\</span><span class="n">WSL_Backup</span><span class="p">\</span><span class="n">Ubuntu</span><span class="p">.</span><span class="py">tar</span> <span class="p">-</span><span class="n">-version</span> <span class="mf">2</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>验证：</p>
 <div class="highlight"><div class="chroma">
@@ -2757,8 +2757,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>如果能够正常进入系统，并且：</p>
 <div class="highlight"><div class="chroma">
@@ -2766,8 +2766,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text">E:\WSL\Ubuntu\ext4.vhdx
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">E:\WSL\Ubuntu\ext4.vhdx
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>已经生成，则说明迁移成功。</p>
 <p>最终结果：</p>
@@ -2810,26 +2810,26 @@ docker-desktop-data
 </span><span class="lnt">19
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="kn">package</span> <span class="nx">main</span>
-
-<span class="kn">import</span> <span class="p">(</span>
-	<span class="s">&#34;net/http&#34;</span>
-
-	<span class="s">&#34;github.com/gin-gonic/gin&#34;</span>
-<span class="p">)</span>
-
-<span class="kd">func</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
-	<span class="nx">r</span> <span class="o">:=</span> <span class="nx">gin</span><span class="p">.</span><span class="nf">Default</span><span class="p">()</span>
-
-	<span class="nx">r</span><span class="p">.</span><span class="nf">GET</span><span class="p">(</span><span class="s">&#34;/hello&#34;</span><span class="p">,</span> <span class="nx">hello</span><span class="p">)</span>
-
-	<span class="nx">r</span><span class="p">.</span><span class="nf">Run</span><span class="p">(</span><span class="s">&#34;:8080&#34;</span><span class="p">)</span>
-<span class="p">}</span>
-
-<span class="kd">func</span> <span class="nf">hello</span><span class="p">(</span><span class="nx">c</span> <span class="o">*</span><span class="nx">gin</span><span class="p">.</span><span class="nx">Context</span><span class="p">)</span> <span class="p">{</span>
-	<span class="nx">c</span><span class="p">.</span><span class="nf">JSON</span><span class="p">(</span><span class="nx">http</span><span class="p">.</span><span class="nx">StatusOK</span><span class="p">,</span> <span class="nx">gin</span><span class="p">.</span><span class="nx">H</span><span class="p">{</span><span class="s">&#34;[MESAGE]&#34;</span><span class="p">:</span> <span class="s">&#34;Hello World!&#34;</span><span class="p">})</span>
-<span class="p">}</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kn">package</span> <span class="nx">main</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="p">(</span>
+</span></span><span class="line"><span class="cl">	<span class="s">&#34;net/http&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="s">&#34;github.com/gin-gonic/gin&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="nx">r</span> <span class="o">:=</span> <span class="nx">gin</span><span class="p">.</span><span class="nf">Default</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="nx">r</span><span class="p">.</span><span class="nf">GET</span><span class="p">(</span><span class="s">&#34;/hello&#34;</span><span class="p">,</span> <span class="nx">hello</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="nx">r</span><span class="p">.</span><span class="nf">Run</span><span class="p">(</span><span class="s">&#34;:8080&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">hello</span><span class="p">(</span><span class="nx">c</span> <span class="o">*</span><span class="nx">gin</span><span class="p">.</span><span class="nx">Context</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="nx">c</span><span class="p">.</span><span class="nf">JSON</span><span class="p">(</span><span class="nx">http</span><span class="p">.</span><span class="nx">StatusOK</span><span class="p">,</span> <span class="nx">gin</span><span class="p">.</span><span class="nx">H</span><span class="p">{</span><span class="s">&#34;[MESAGE]&#34;</span><span class="p">:</span> <span class="s">&#34;Hello World!&#34;</span><span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>执行可执行程序后，可在本地访问<code>http://localhost:8080/hello</code>接口，如下所示：</p>
@@ -2840,9 +2840,9 @@ docker-desktop-data
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="o">[</span>root@VM-12-5-centos ~<span class="o">]</span><span class="c1"># curl http://localhost:8080/hello</span>
-<span class="o">{</span><span class="s2">&#34;[MESAGE]&#34;</span>:<span class="s2">&#34;Hello World!&#34;</span><span class="o">}</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="o">[</span>root@VM-12-5-centos ~<span class="o">]</span><span class="c1"># curl http://localhost:8080/hello</span>
+</span></span><span class="line"><span class="cl"><span class="o">{</span><span class="s2">&#34;[MESAGE]&#34;</span>:<span class="s2">&#34;Hello World!&#34;</span><span class="o">}</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>在 Linux 系统中，可以使用 systemd 管理自启动服务。以下是配置和启用自启动服务的基本步骤：</p>
 <h2 id="1-创建服务文件">1 创建服务文件</h2>
@@ -2852,8 +2852,8 @@ docker-desktop-data
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">vi /etc/systemd/system/my_service.service
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vi /etc/systemd/system/my_service.service
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>在文件中添加以下内容：</p>
 <div class="highlight"><div class="chroma">
@@ -2870,17 +2870,17 @@ docker-desktop-data
 </span><span class="lnt">10
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="k">[Unit]</span>
-<span class="na">Description</span><span class="o">=</span><span class="s">My Custom Service</span>
-<span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
-
-<span class="k">[Service]</span>
-<span class="na">ExecStart</span><span class="o">=</span><span class="s">/path/to/your/executable_or_script</span>
-<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
-
-<span class="k">[Install]</span>
-<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="line"><span class="cl"><span class="k">[Unit]</span>
+</span></span><span class="line"><span class="cl"><span class="na">Description</span><span class="o">=</span><span class="s">My Custom Service</span>
+</span></span><span class="line"><span class="cl"><span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">[Service]</span>
+</span></span><span class="line"><span class="cl"><span class="na">ExecStart</span><span class="o">=</span><span class="s">/path/to/your/executable_or_script</span>
+</span></span><span class="line"><span class="cl"><span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">[Install]</span>
+</span></span><span class="line"><span class="cl"><span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>Description：对服务的描述。
@@ -2895,8 +2895,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">sudo systemctl daemon-reload
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl daemon-reload
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="3-手动启动服务">3 手动启动服务</h2>
 <div class="highlight"><div class="chroma">
@@ -2904,8 +2904,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">sudo systemctl start my_service.service
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl start my_service.service
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="4-启用服务">4 启用服务</h2>
 <div class="highlight"><div class="chroma">
@@ -2913,8 +2913,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">sudo systemctl <span class="nb">enable</span> my_service.service
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> my_service.service
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="5-查看服务状态">5 查看服务状态</h2>
 <div class="highlight"><div class="chroma">
@@ -2922,8 +2922,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">sudo systemctl status my_service.service
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl status my_service.service
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="6-停止服务">6 停止服务</h2>
 <div class="highlight"><div class="chroma">
@@ -2931,8 +2931,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">sudo systemctl stop my_service.service
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl stop my_service.service
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="7-禁用服务">7 禁用服务</h2>
 <div class="highlight"><div class="chroma">
@@ -2940,8 +2940,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">sudo systemctl disable my_service.service
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl disable my_service.service
+</span></span></code></pre></td></tr></table>
 </div>
 </div>]]></description>
 </item><item>
@@ -2959,8 +2959,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker --help
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker --help
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -2970,8 +2970,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker version
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker version
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -2981,8 +2981,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker pull &lt;image&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker pull &lt;image&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -2992,8 +2992,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback">docker build -t &lt;image&gt; -f &lt;dockerfile&gt; .
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker build -t &lt;image&gt; -f &lt;dockerfile&gt; .
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3003,8 +3003,8 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker images
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker images
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3016,10 +3016,10 @@ Restart：定义服务在失败时是否自动重启（可选项）。</p>
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker ps
-<span class="c1"># 列出所有容器（包括已停止的容器）</span>
-docker ps -a
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker ps
+</span></span><span class="line"><span class="cl"><span class="c1"># 列出所有容器（包括已停止的容器）</span>
+</span></span><span class="line"><span class="cl">docker ps -a
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3029,8 +3029,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker start &lt;container&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker start &lt;container&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3040,8 +3040,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback">docker stop &lt;container&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker stop &lt;container&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3051,8 +3051,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker restart &lt;container&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker restart &lt;container&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3062,8 +3062,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker <span class="nb">exec</span> &lt;container&gt; &lt;command&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker <span class="nb">exec</span> &lt;container&gt; &lt;command&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3073,8 +3073,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker rm &lt;container&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker rm &lt;container&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3084,8 +3084,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker rmi &lt;image&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker rmi &lt;image&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3095,8 +3095,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker save -o &lt;tar&gt; &lt;image&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker save -o &lt;tar&gt; &lt;image&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3106,8 +3106,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker load -i &lt;tar&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker load -i &lt;tar&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3117,8 +3117,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker commit &lt;container&gt; &lt;image&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker commit &lt;container&gt; &lt;image&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3128,8 +3128,8 @@ docker ps -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker inspect &lt;image&gt;<span class="p">|</span>&lt;container&gt;<span class="p">|</span>&lt;volume&gt;<span class="p">|</span>&lt;network&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker inspect &lt;image&gt;<span class="p">|</span>&lt;container&gt;<span class="p">|</span>&lt;volume&gt;<span class="p">|</span>&lt;network&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3142,11 +3142,11 @@ docker ps -a
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="c1"># 容器 -&gt; 主机</span>
-docker cp &lt;container&gt;:&lt;containerfilePath&gt; &lt;localFilePath&gt;
-<span class="c1"># 主机 -&gt; 容器</span>
-docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="c1"># 容器 -&gt; 主机</span>
+</span></span><span class="line"><span class="cl">docker cp &lt;container&gt;:&lt;containerfilePath&gt; &lt;localFilePath&gt;
+</span></span><span class="line"><span class="cl"><span class="c1"># 主机 -&gt; 容器</span>
+</span></span><span class="line"><span class="cl">docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3156,8 +3156,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker system info
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker system info
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3167,8 +3167,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker system df
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker system df
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3178,8 +3178,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker search ubuntu
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker search ubuntu
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3189,8 +3189,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker logs &lt;container&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker logs &lt;container&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3200,8 +3200,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker tag &lt;image&gt; &lt;tag&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker tag &lt;image&gt; &lt;tag&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 <li>
@@ -3211,8 +3211,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">docker run -name &lt;container&gt; &lt;image&gt;
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">docker run -name &lt;container&gt; &lt;image&gt;
+</span></span></code></pre></td></tr></table>
 </div>
 </div></li>
 </ol>]]></description>
@@ -3257,19 +3257,17 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 </span><span class="lnt">6
 </span><span class="lnt">7
 </span><span class="lnt">8
-</span><span class="lnt">9
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="c1"># 提取集群CA证书到ca.crt</span>
-<span class="nb">echo</span> <span class="s2">&#34;</span><span class="k">$(</span>base64 -d <span class="o">&lt;&lt;&lt;</span> <span class="k">$(</span>grep <span class="s1">&#39;certificate-authority-data&#39;</span> kubeconfig.yaml <span class="p">|</span> awk <span class="s1">&#39;{print $2}&#39;</span><span class="k">))</span><span class="s2">&#34;</span> &gt; ca.crt
-
-<span class="c1"># 提取客户端证书到client.crt</span>
-<span class="nb">echo</span> <span class="s2">&#34;</span><span class="k">$(</span>base64 -d <span class="o">&lt;&lt;&lt;</span> <span class="k">$(</span>grep <span class="s1">&#39;client-certificate-data&#39;</span> kubeconfig.yaml <span class="p">|</span> awk <span class="s1">&#39;{print $2}&#39;</span><span class="k">))</span><span class="s2">&#34;</span> &gt; client.crt
-
-<span class="c1"># 提取客户端私钥到client.key</span>
-<span class="nb">echo</span> <span class="s2">&#34;</span><span class="k">$(</span>base64 -d <span class="o">&lt;&lt;&lt;</span> <span class="k">$(</span>grep <span class="s1">&#39;client-key-data&#39;</span> kubeconfig.yaml <span class="p">|</span> awk <span class="s1">&#39;{print $2}&#39;</span><span class="k">))</span><span class="s2">&#34;</span> &gt; client.key
-
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1"># 提取集群CA证书到ca.crt</span>
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;</span><span class="k">$(</span>base64 -d <span class="o">&lt;&lt;&lt;</span> <span class="k">$(</span>grep <span class="s1">&#39;certificate-authority-data&#39;</span> kubeconfig.yaml <span class="p">|</span> awk <span class="s1">&#39;{print $2}&#39;</span><span class="k">))</span><span class="s2">&#34;</span> &gt; ca.crt
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 提取客户端证书到client.crt</span>
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;</span><span class="k">$(</span>base64 -d <span class="o">&lt;&lt;&lt;</span> <span class="k">$(</span>grep <span class="s1">&#39;client-certificate-data&#39;</span> kubeconfig.yaml <span class="p">|</span> awk <span class="s1">&#39;{print $2}&#39;</span><span class="k">))</span><span class="s2">&#34;</span> &gt; client.crt
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 提取客户端私钥到client.key</span>
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;</span><span class="k">$(</span>base64 -d <span class="o">&lt;&lt;&lt;</span> <span class="k">$(</span>grep <span class="s1">&#39;client-key-data&#39;</span> kubeconfig.yaml <span class="p">|</span> awk <span class="s1">&#39;{print $2}&#39;</span><span class="k">))</span><span class="s2">&#34;</span> &gt; client.key
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="3-验证证书">3 验证证书</h2>
 <p>解码并保存后，你可以使用openssl命令行工具来验证生成的证书和私钥是否有效，这个命令会显示客户端证书的详细信息，包括有效期等。</p>
@@ -3278,8 +3276,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh">openssl x509 -in client.crt -text -noout
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">openssl x509 -in client.crt -text -noout
+</span></span></code></pre></td></tr></table>
 </div>
 </div>]]></description>
 </item><item>
@@ -3315,8 +3313,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">hostnamectl set-hostname apple
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">hostnamectl set-hostname apple
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>设置192.168.198.130主机名 banana</p>
 <div class="highlight"><div class="chroma">
@@ -3324,8 +3322,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">hostnamectl set-hostname banana
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">hostnamectl set-hostname banana
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>设置192.168.198.131主机名 cherry</p>
 <div class="highlight"><div class="chroma">
@@ -3333,8 +3331,8 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">hostnamectl set-hostname cherry
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">hostnamectl set-hostname cherry
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="132-配置主机ip地址">1.3.2 配置主机IP地址</h4>
 <p>设置Apple IP地址为 192.168.198.129</p>
@@ -3362,27 +3360,27 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 </span><span class="lnt">20
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">vim /etc/sysconfig/network-scripts/ifcfg-ens33
-
-<span class="nv">TYPE</span><span class="o">=</span><span class="s2">&#34;Ethernet&#34;</span>
-<span class="nv">PROXY_METHOD</span><span class="o">=</span><span class="s2">&#34;none&#34;</span>
-<span class="nv">BROWSER_ONLY</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">BOOTPROTO</span><span class="o">=</span><span class="s2">&#34;static&#34;</span>
-<span class="nv">DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV4_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">IPV6INIT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_AUTOCONF</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">IPV6_ADDR_GEN_MODE</span><span class="o">=</span><span class="s2">&#34;stable-privacy&#34;</span>
-<span class="nv">NAME</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
-<span class="nv">UUID</span><span class="o">=</span><span class="s2">&#34;529588ee-2c22-4dd4-99c1-c823fbf96642&#34;</span>
-<span class="nv">DEVICE</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
-<span class="nv">ONBOOT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPADDR</span><span class="o">=</span>192.168.198.129
-<span class="nv">GATEWAY</span><span class="o">=</span>192.168.198.2
-<span class="nv">NETMASK</span><span class="o">=</span>255.255.255.0
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vim /etc/sysconfig/network-scripts/ifcfg-ens33
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">TYPE</span><span class="o">=</span><span class="s2">&#34;Ethernet&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">PROXY_METHOD</span><span class="o">=</span><span class="s2">&#34;none&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">BROWSER_ONLY</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">BOOTPROTO</span><span class="o">=</span><span class="s2">&#34;static&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV4_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6INIT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_AUTOCONF</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_ADDR_GEN_MODE</span><span class="o">=</span><span class="s2">&#34;stable-privacy&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">NAME</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">UUID</span><span class="o">=</span><span class="s2">&#34;529588ee-2c22-4dd4-99c1-c823fbf96642&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DEVICE</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">ONBOOT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPADDR</span><span class="o">=</span>192.168.198.129
+</span></span><span class="line"><span class="cl"><span class="nv">GATEWAY</span><span class="o">=</span>192.168.198.2
+</span></span><span class="line"><span class="cl"><span class="nv">NETMASK</span><span class="o">=</span>255.255.255.0
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>设置Banana IP地址为 192.168.198.130</p>
 <div class="highlight"><div class="chroma">
@@ -3409,27 +3407,27 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 </span><span class="lnt">20
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">vim /etc/sysconfig/network-scripts/ifcfg-ens33
-
-<span class="nv">TYPE</span><span class="o">=</span><span class="s2">&#34;Ethernet&#34;</span>
-<span class="nv">PROXY_METHOD</span><span class="o">=</span><span class="s2">&#34;none&#34;</span>
-<span class="nv">BROWSER_ONLY</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">BOOTPROTO</span><span class="o">=</span><span class="s2">&#34;static&#34;</span>
-<span class="nv">DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV4_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">IPV6INIT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_AUTOCONF</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">IPV6_ADDR_GEN_MODE</span><span class="o">=</span><span class="s2">&#34;stable-privacy&#34;</span>
-<span class="nv">NAME</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
-<span class="nv">UUID</span><span class="o">=</span><span class="s2">&#34;529588ee-2c22-4dd4-99c1-c823fbf96642&#34;</span>
-<span class="nv">DEVICE</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
-<span class="nv">ONBOOT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPADDR</span><span class="o">=</span>192.168.198.130
-<span class="nv">GATEWAY</span><span class="o">=</span>192.168.198.2
-<span class="nv">NETMASK</span><span class="o">=</span>255.255.255.0
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vim /etc/sysconfig/network-scripts/ifcfg-ens33
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">TYPE</span><span class="o">=</span><span class="s2">&#34;Ethernet&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">PROXY_METHOD</span><span class="o">=</span><span class="s2">&#34;none&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">BROWSER_ONLY</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">BOOTPROTO</span><span class="o">=</span><span class="s2">&#34;static&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV4_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6INIT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_AUTOCONF</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_ADDR_GEN_MODE</span><span class="o">=</span><span class="s2">&#34;stable-privacy&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">NAME</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">UUID</span><span class="o">=</span><span class="s2">&#34;529588ee-2c22-4dd4-99c1-c823fbf96642&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DEVICE</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">ONBOOT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPADDR</span><span class="o">=</span>192.168.198.130
+</span></span><span class="line"><span class="cl"><span class="nv">GATEWAY</span><span class="o">=</span>192.168.198.2
+</span></span><span class="line"><span class="cl"><span class="nv">NETMASK</span><span class="o">=</span>255.255.255.0
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>设置Cherry IP地址为 192.168.198.131</p>
 <div class="highlight"><div class="chroma">
@@ -3456,27 +3454,27 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 </span><span class="lnt">20
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">vim /etc/sysconfig/network-scripts/ifcfg-ens33
-
-<span class="nv">TYPE</span><span class="o">=</span><span class="s2">&#34;Ethernet&#34;</span>
-<span class="nv">PROXY_METHOD</span><span class="o">=</span><span class="s2">&#34;none&#34;</span>
-<span class="nv">BROWSER_ONLY</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">BOOTPROTO</span><span class="o">=</span><span class="s2">&#34;static&#34;</span>
-<span class="nv">DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV4_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">IPV6INIT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_AUTOCONF</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPV6_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
-<span class="nv">IPV6_ADDR_GEN_MODE</span><span class="o">=</span><span class="s2">&#34;stable-privacy&#34;</span>
-<span class="nv">NAME</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
-<span class="nv">UUID</span><span class="o">=</span><span class="s2">&#34;529588ee-2c22-4dd4-99c1-c823fbf96642&#34;</span>
-<span class="nv">DEVICE</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
-<span class="nv">ONBOOT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
-<span class="nv">IPADDR</span><span class="o">=</span>192.168.198.131
-<span class="nv">GATEWAY</span><span class="o">=</span>192.168.198.2
-<span class="nv">NETMASK</span><span class="o">=</span>255.255.255.0
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vim /etc/sysconfig/network-scripts/ifcfg-ens33
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">TYPE</span><span class="o">=</span><span class="s2">&#34;Ethernet&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">PROXY_METHOD</span><span class="o">=</span><span class="s2">&#34;none&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">BROWSER_ONLY</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">BOOTPROTO</span><span class="o">=</span><span class="s2">&#34;static&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV4_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6INIT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_AUTOCONF</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_DEFROUTE</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_FAILURE_FATAL</span><span class="o">=</span><span class="s2">&#34;no&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPV6_ADDR_GEN_MODE</span><span class="o">=</span><span class="s2">&#34;stable-privacy&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">NAME</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">UUID</span><span class="o">=</span><span class="s2">&#34;529588ee-2c22-4dd4-99c1-c823fbf96642&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DEVICE</span><span class="o">=</span><span class="s2">&#34;ens33&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">ONBOOT</span><span class="o">=</span><span class="s2">&#34;yes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">IPADDR</span><span class="o">=</span>192.168.198.131
+</span></span><span class="line"><span class="cl"><span class="nv">GATEWAY</span><span class="o">=</span>192.168.198.2
+</span></span><span class="line"><span class="cl"><span class="nv">NETMASK</span><span class="o">=</span>255.255.255.0
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="133-配置dns网络信息">1.3.3 配置DNS网络信息</h4>
 <blockquote>
@@ -3492,13 +3490,13 @@ docker cp &lt;localFilePath&gt; &lt;container&gt;:&lt;containerfilePath&gt;
 </span><span class="lnt">6
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 缺少此配置可能无法访问外网</span>
-cat &gt;&gt; /etc/resolv.conf <span class="s">&lt;&lt; EOF
-</span><span class="s"># Generated by NetworkManager
-</span><span class="s">nameserver 8.8.8.8
-</span><span class="s">nameserver 114.114.114.114
-</span><span class="s">EOF</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 缺少此配置可能无法访问外网</span>
+</span></span><span class="line"><span class="cl">cat &gt;&gt; /etc/resolv.conf <span class="s">&lt;&lt; EOF
+</span></span></span><span class="line"><span class="cl"><span class="s"># Generated by NetworkManager
+</span></span></span><span class="line"><span class="cl"><span class="s">nameserver 8.8.8.8
+</span></span></span><span class="line"><span class="cl"><span class="s">nameserver 114.114.114.114
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启生效</p>
 <div class="highlight"><div class="chroma">
@@ -3510,12 +3508,12 @@ cat &gt;&gt; /etc/resolv.conf <span class="s">&lt;&lt; EOF
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 重启网络服务</span>
-systemctl restart network
-
-<span class="c1"># 验证网络</span>
-ping www.baidu.com
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 重启网络服务</span>
+</span></span><span class="line"><span class="cl">systemctl restart network
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 验证网络</span>
+</span></span><span class="line"><span class="cl">ping www.baidu.com
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="134-配置主机名与ip地址解析">1.3.4 配置主机名与IP地址解析</h4>
 <blockquote>
@@ -3530,12 +3528,12 @@ ping www.baidu.com
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">cat &gt;&gt; /etc/hosts <span class="s">&lt;&lt; EOF
-</span><span class="s">192.168.198.129 apple
-</span><span class="s">192.168.198.130 banana
-</span><span class="s">192.168.198.131 cherry
-</span><span class="s">EOF</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat &gt;&gt; /etc/hosts <span class="s">&lt;&lt; EOF
+</span></span></span><span class="line"><span class="cl"><span class="s">192.168.198.129 apple
+</span></span></span><span class="line"><span class="cl"><span class="s">192.168.198.130 banana
+</span></span></span><span class="line"><span class="cl"><span class="s">192.168.198.131 cherry
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="135-防火墙配置">1.3.5 防火墙配置</h4>
 <blockquote>
@@ -3550,12 +3548,12 @@ ping www.baidu.com
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 关闭防火墙</span>
-systemctl stop firewalld
-
-<span class="c1"># 禁止防火墙开机自启</span>
-systemctl disable firewalld
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 关闭防火墙</span>
+</span></span><span class="line"><span class="cl">systemctl stop firewalld
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 禁止防火墙开机自启</span>
+</span></span><span class="line"><span class="cl">systemctl disable firewalld
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="136-selinux配置">1.3.6 SELinux配置</h4>
 <blockquote>
@@ -3570,12 +3568,12 @@ systemctl disable firewalld
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 永久关闭</span>
-sed -i <span class="s1">&#39;s/enforcing/disabled/&#39;</span> /etc/selinux/config
-
-<span class="c1">#临时关闭</span>
-setenforce <span class="m">0</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 永久关闭</span>
+</span></span><span class="line"><span class="cl">sed -i <span class="s1">&#39;s/enforcing/disabled/&#39;</span> /etc/selinux/config
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">#临时关闭</span>
+</span></span><span class="line"><span class="cl">setenforce <span class="m">0</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启生效</p>
 <div class="highlight"><div class="chroma">
@@ -3583,8 +3581,8 @@ setenforce <span class="m">0</span>
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">reboot
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">reboot
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="137-swap分区配置">1.3.7 swap分区配置</h4>
 <blockquote>
@@ -3599,12 +3597,12 @@ setenforce <span class="m">0</span>
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 永久关闭</span>
-sed -ri <span class="s1">&#39;s/.*swap.*/#&amp;/&#39;</span> /etc/fstab
-
-<span class="c1"># 临时关闭</span>
-swapoff -a
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 永久关闭</span>
+</span></span><span class="line"><span class="cl">sed -ri <span class="s1">&#39;s/.*swap.*/#&amp;/&#39;</span> /etc/fstab
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 临时关闭</span>
+</span></span><span class="line"><span class="cl">swapoff -a
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启生效</p>
 <div class="highlight"><div class="chroma">
@@ -3612,8 +3610,8 @@ swapoff -a
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">reboot
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">reboot
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="138-配置内核转发及网桥过滤">1.3.8 配置内核转发及网桥过滤</h4>
 <blockquote>
@@ -3629,13 +3627,13 @@ swapoff -a
 </span><span class="lnt">6
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">cat &gt; /etc/sysctl.d/k8s.conf <span class="s">&lt;&lt; EOF
-</span><span class="s">net.bridge.bridge-nf-call-ip6tables = 1
-</span><span class="s">net.bridge.bridge-nf-call-iptables = 1
-</span><span class="s">net.ipv4.ip_forward = 1
-</span><span class="s">vm.swappiness = 0
-</span><span class="s">EOF</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat &gt; /etc/sysctl.d/k8s.conf <span class="s">&lt;&lt; EOF
+</span></span></span><span class="line"><span class="cl"><span class="s">net.bridge.bridge-nf-call-ip6tables = 1
+</span></span></span><span class="line"><span class="cl"><span class="s">net.bridge.bridge-nf-call-iptables = 1
+</span></span></span><span class="line"><span class="cl"><span class="s">net.ipv4.ip_forward = 1
+</span></span></span><span class="line"><span class="cl"><span class="s">vm.swappiness = 0
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -3649,15 +3647,15 @@ swapoff -a
 </span><span class="lnt">8
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 加载br_netfilter模块</span>
-modprobe br_netfilter
-
-<span class="c1"># 查看是否加载</span>
-lsmod <span class="p">|</span> grep br_netfilter
-
-<span class="c1"># 生效</span>
-sysctl --system  
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 加载br_netfilter模块</span>
+</span></span><span class="line"><span class="cl">modprobe br_netfilter
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看是否加载</span>
+</span></span><span class="line"><span class="cl">lsmod <span class="p">|</span> grep br_netfilter
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 生效</span>
+</span></span><span class="line"><span class="cl">sysctl --system  
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="139-时间同步配置">1.3.9 时间同步配置</h4>
 <blockquote>
@@ -3672,12 +3670,12 @@ sysctl --system
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 安装 ntpdate</span>
-yum install ntpdate -y
-
-<span class="c1"># 同步时间</span>
-ntpdate time.windows.com
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装 ntpdate</span>
+</span></span><span class="line"><span class="cl">yum install ntpdate -y
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 同步时间</span>
+</span></span><span class="line"><span class="cl">ntpdate time.windows.com
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="1310-ipvs配置">1.3.10 IPVS配置</h4>
 <blockquote>
@@ -3707,27 +3705,27 @@ ntpdate time.windows.com
 </span><span class="lnt">20
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 安装ipset和ipvsadm</span>
-yum -y install ipset ipvsadm
-
-cat &gt; /etc/sysconfig/modules/ipvs.modules <span class="s">&lt;&lt;EOF
-</span><span class="s">#!/bin/bash
-</span><span class="s">modprobe -- ip_vs
-</span><span class="s">modprobe -- ip_vs_rr
-</span><span class="s">modprobe -- ip_vs_wrr
-</span><span class="s">modprobe -- ip_vs_sh
-</span><span class="s">modprobe -- nf_conntrack_ipv4
-</span><span class="s">EOF</span>
-
-<span class="c1"># 添加执行权限</span>
-chmod <span class="m">755</span> /etc/sysconfig/modules/ipvs.modules
-
-<span class="c1"># 运行</span>
-bash /etc/sysconfig/modules/ipvs.modules
-
-<span class="c1"># 检查是否加载</span>
-lsmod <span class="p">|</span> grep -e ipvs -e nf_conntrack_ipv4
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装ipset和ipvsadm</span>
+</span></span><span class="line"><span class="cl">yum -y install ipset ipvsadm
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">cat &gt; /etc/sysconfig/modules/ipvs.modules <span class="s">&lt;&lt;EOF
+</span></span></span><span class="line"><span class="cl"><span class="s">#!/bin/bash
+</span></span></span><span class="line"><span class="cl"><span class="s">modprobe -- ip_vs
+</span></span></span><span class="line"><span class="cl"><span class="s">modprobe -- ip_vs_rr
+</span></span></span><span class="line"><span class="cl"><span class="s">modprobe -- ip_vs_wrr
+</span></span></span><span class="line"><span class="cl"><span class="s">modprobe -- ip_vs_sh
+</span></span></span><span class="line"><span class="cl"><span class="s">modprobe -- nf_conntrack_ipv4
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 添加执行权限</span>
+</span></span><span class="line"><span class="cl">chmod <span class="m">755</span> /etc/sysconfig/modules/ipvs.modules
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 运行</span>
+</span></span><span class="line"><span class="cl">bash /etc/sysconfig/modules/ipvs.modules
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 检查是否加载</span>
+</span></span><span class="line"><span class="cl">lsmod <span class="p">|</span> grep -e ipvs -e nf_conntrack_ipv4
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="1311-升级操作系统内核">1.3.11 升级操作系统内核</h4>
 <blockquote>
@@ -3743,12 +3741,12 @@ lsmod <span class="p">|</span> grep -e ipvs -e nf_conntrack_ipv4
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 导入elrepo gpg key</span>
-rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-
-<span class="c1"># 安装elrepo YUM源仓库</span>
-yum -y install https://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 导入elrepo gpg key</span>
+</span></span><span class="line"><span class="cl">rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 安装elrepo YUM源仓库</span>
+</span></span><span class="line"><span class="cl">yum -y install https://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>升级内核版本</p>
 <div class="highlight"><div class="chroma">
@@ -3766,18 +3764,18 @@ yum -y install https://www.elrepo.org/elrepo-release-7.0-4.el7.elrepo.noarch.rpm
 </span><span class="lnt">11
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 稳定版kernel-ml 长期维护版本kernel-lt  </span>
-yum -y --enablerepo<span class="o">=</span>elrepo-kernel  install  kernel-ml
-
-<span class="c1"># 查看已安装的内核</span>
-rpm -qa <span class="p">|</span> grep kernel
-
-<span class="c1"># 查看默认内核</span>
-grubby --default-kernel
-
-<span class="c1"># 若不是最新版本时执行</span>
-grubby --set-default <span class="k">$(</span>ls /boot/vmlinuz-* <span class="p">|</span> grep elrepo<span class="k">)</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 稳定版kernel-ml 长期维护版本kernel-lt  </span>
+</span></span><span class="line"><span class="cl">yum -y --enablerepo<span class="o">=</span>elrepo-kernel  install  kernel-ml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看已安装的内核</span>
+</span></span><span class="line"><span class="cl">rpm -qa <span class="p">|</span> grep kernel
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看默认内核</span>
+</span></span><span class="line"><span class="cl">grubby --default-kernel
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 若不是最新版本时执行</span>
+</span></span><span class="line"><span class="cl">grubby --set-default <span class="k">$(</span>ls /boot/vmlinuz-* <span class="p">|</span> grep elrepo<span class="k">)</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启生效</p>
 <div class="highlight"><div class="chroma">
@@ -3785,8 +3783,8 @@ grubby --set-default <span class="k">$(</span>ls /boot/vmlinuz-* <span class="p"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">reboot
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">reboot
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>至此，操作系统环境准备已完成，下一步可以进行Docker、容器运行时以及Kubernetes软件安装和配置！</p>
 <h3 id="14-创建快照">1.4 创建快照</h3>
@@ -3832,27 +3830,27 @@ grubby --set-default <span class="k">$(</span>ls /boot/vmlinuz-* <span class="p"
 </span><span class="lnt">20
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 如果你之前安装过docker，请先删掉</span>
-yum remove docker <span class="se">\
-</span><span class="se"></span>          docker-client <span class="se">\
-</span><span class="se"></span>          docker-client-latest <span class="se">\
-</span><span class="se"></span>          docker-common <span class="se">\
-</span><span class="se"></span>          docker-latest <span class="se">\
-</span><span class="se"></span>          docker-latest-logrotate <span class="se">\
-</span><span class="se"></span>          docker-logrotate <span class="se">\
-</span><span class="se"></span>          docker-engine
-
-<span class="c1"># 安装依赖，下载repo文件，并把软件仓库地址替换为镜像站：</span>
-yum install -y yum-utils
-
-<span class="c1"># 这里从docker官方下载文件可能会失败，修改为从阿里云下载</span>
-<span class="c1"># yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo</span>
-yum-config-manager --add-repo http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
-sed -i <span class="s1">&#39;s+https://download.docker.com+https://mirrors.tuna.tsinghua.edu.cn/docker-ce+&#39;</span> /etc/yum.repos.d/docker-ce.repo
-
-<span class="c1"># 安装Docker及相关插件</span>
-yum install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 如果你之前安装过docker，请先删掉</span>
+</span></span><span class="line"><span class="cl">yum remove docker <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-client <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-client-latest <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-common <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-latest <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-latest-logrotate <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-logrotate <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>          docker-engine
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 安装依赖，下载repo文件，并把软件仓库地址替换为镜像站：</span>
+</span></span><span class="line"><span class="cl">yum install -y yum-utils
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 这里从docker官方下载文件可能会失败，修改为从阿里云下载</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo</span>
+</span></span><span class="line"><span class="cl">yum-config-manager --add-repo http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
+</span></span><span class="line"><span class="cl">sed -i <span class="s1">&#39;s+https://download.docker.com+https://mirrors.tuna.tsinghua.edu.cn/docker-ce+&#39;</span> /etc/yum.repos.d/docker-ce.repo
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 安装Docker及相关插件</span>
+</span></span><span class="line"><span class="cl">yum install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="22-配置镜像加速">2.2 配置镜像加速</h3>
 <blockquote>
@@ -3901,25 +3899,25 @@ yum install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-co
 </span><span class="lnt">18
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 在/etc路径下新建docker文件夹</span>
-sudo mkdir -p /etc/docker
-
-<span class="c1"># 在docker目录下新建daemon.json文件，并加入registry-mirrors</span>
-sudo tee /etc/docker/daemon.json <span class="s">&lt;&lt;-&#39;EOF&#39;
-</span><span class="s">{
-</span><span class="s">  &#34;registry-mirrors&#34;: [&#34;https://docker.m.daocloud.io&#34;]
-</span><span class="s">}
-</span><span class="s">EOF</span>
-
-<span class="c1"># 重新加载systemd管理的单位文件</span>
-sudo systemctl daemon-reload
-
-<span class="c1"># 重新启动Docker服务</span>
-sudo systemctl restart docker
-
-<span class="c1"># 设置Docker服务开机自启</span>
-systemctl <span class="nb">enable</span> docker
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 在/etc路径下新建docker文件夹</span>
+</span></span><span class="line"><span class="cl">sudo mkdir -p /etc/docker
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 在docker目录下新建daemon.json文件，并加入registry-mirrors</span>
+</span></span><span class="line"><span class="cl">sudo tee /etc/docker/daemon.json <span class="s">&lt;&lt;-&#39;EOF&#39;
+</span></span></span><span class="line"><span class="cl"><span class="s">{
+</span></span></span><span class="line"><span class="cl"><span class="s">  &#34;registry-mirrors&#34;: [&#34;https://docker.m.daocloud.io&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">}
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 重新加载systemd管理的单位文件</span>
+</span></span><span class="line"><span class="cl">sudo systemctl daemon-reload
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 重新启动Docker服务</span>
+</span></span><span class="line"><span class="cl">sudo systemctl restart docker
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 设置Docker服务开机自启</span>
+</span></span><span class="line"><span class="cl">systemctl <span class="nb">enable</span> docker
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="23-安装cri-docker">2.3 安装cri-docker</h3>
 <blockquote>
@@ -3950,28 +3948,28 @@ systemctl <span class="nb">enable</span> docker
 </span><span class="lnt">21
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 下载cri-docker.rpm包</span>
-<span class="c1"># 可能无法直接从Github下载软件包，需自行下载拷贝到虚拟机</span>
-https://github.com/Mirantis/cri-dockerd/releases/download/v0.3.8/cri-dockerd-0.3.8-3.el7.x86_64.rpm
-
-<span class="c1"># 安装libcgroup</span>
-yum install -y libcgroup
-
-<span class="c1"># 安装cri-docker</span>
-rpm -ivh cri-dockerd-0.3.8-3.el7.x86_64.rpm
-
-<span class="c1"># 修改cri-docker.service配置第10行</span>
-vi /usr/lib/systemd/system/cri-docker.service
-
-修改为以下配置
-<span class="nv">ExecStart</span><span class="o">=</span>/usr/bin/cri-dockerd --pod-infra-container-image<span class="o">=</span>registry.aliyuncs.com/google_containers/pause:3.9 --container-runtime-endpoint fd://
-
-<span class="c1"># 启动cri-docker服务</span>
-systemctl start cri-docker
-
-<span class="c1"># 设置cri-docker服务开机自启</span>
-systemctl <span class="nb">enable</span> cri-docker
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 下载cri-docker.rpm包</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 可能无法直接从Github下载软件包，需自行下载拷贝到虚拟机</span>
+</span></span><span class="line"><span class="cl">https://github.com/Mirantis/cri-dockerd/releases/download/v0.3.8/cri-dockerd-0.3.8-3.el7.x86_64.rpm
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 安装libcgroup</span>
+</span></span><span class="line"><span class="cl">yum install -y libcgroup
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 安装cri-docker</span>
+</span></span><span class="line"><span class="cl">rpm -ivh cri-dockerd-0.3.8-3.el7.x86_64.rpm
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 修改cri-docker.service配置第10行</span>
+</span></span><span class="line"><span class="cl">vi /usr/lib/systemd/system/cri-docker.service
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">修改为以下配置
+</span></span><span class="line"><span class="cl"><span class="nv">ExecStart</span><span class="o">=</span>/usr/bin/cri-dockerd --pod-infra-container-image<span class="o">=</span>registry.aliyuncs.com/google_containers/pause:3.9 --container-runtime-endpoint fd://
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 启动cri-docker服务</span>
+</span></span><span class="line"><span class="cl">systemctl start cri-docker
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 设置cri-docker服务开机自启</span>
+</span></span><span class="line"><span class="cl">systemctl <span class="nb">enable</span> cri-docker
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="3-部署kubernetes集群">3 部署Kubernetes集群</h2>
 <h3 id="31-配置阿里云镜像源代理">3.1 配置阿里云镜像源代理</h3>
@@ -3995,20 +3993,20 @@ systemctl <span class="nb">enable</span> cri-docker
 </span><span class="lnt">13
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">cat <span class="s">&lt;&lt;EOF &gt; /etc/yum.repos.d/kubernetes.repo
-</span><span class="s">[kubernetes]
-</span><span class="s">name=Kubernetes
-</span><span class="s">baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64/
-</span><span class="s">enabled=1
-</span><span class="s">gpgcheck=1
-</span><span class="s">repo_gpgcheck=1
-</span><span class="s">gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg
-</span><span class="s">EOF</span>
-
-yum makecache
-yum install -y --nogpgcheck kubelet kubeadm kubectl
-yum list kubelet --showduplicates <span class="p">|</span> sort -r <span class="p">|</span>grep 1.28
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat <span class="s">&lt;&lt;EOF &gt; /etc/yum.repos.d/kubernetes.repo
+</span></span></span><span class="line"><span class="cl"><span class="s">[kubernetes]
+</span></span></span><span class="line"><span class="cl"><span class="s">name=Kubernetes
+</span></span></span><span class="line"><span class="cl"><span class="s">baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64/
+</span></span></span><span class="line"><span class="cl"><span class="s">enabled=1
+</span></span></span><span class="line"><span class="cl"><span class="s">gpgcheck=1
+</span></span></span><span class="line"><span class="cl"><span class="s">repo_gpgcheck=1
+</span></span></span><span class="line"><span class="cl"><span class="s">gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">yum makecache
+</span></span><span class="line"><span class="cl">yum install -y --nogpgcheck kubelet kubeadm kubectl
+</span></span><span class="line"><span class="cl">yum list kubelet --showduplicates <span class="p">|</span> sort -r <span class="p">|</span>grep 1.28
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="32-安装kubeadmkubeletkubectl">3.2 安装kubeadm、kubelet、kubectl</h3>
 <blockquote>
@@ -4031,20 +4029,20 @@ yum list kubelet --showduplicates <span class="p">|</span> sort -r <span class="
 </span><span class="lnt">13
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 安装最新版本</span>
-yum install -y kubelet kubeadm kubectl -y
-
-<span class="c1"># 配置kubectl命令补全</span>
-yum install bash-completion -y
-kubectl completion bash &gt; /etc/profile.d/kubectl_completion.sh
-. /etc/profile.d/kubectl_completion.sh
-
-<span class="c1"># 启动kubelet服务</span>
-systemctl start kubelet
-
-<span class="c1"># 设置kubelet开机自启</span>
-systemctl <span class="nb">enable</span> kubelet 
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装最新版本</span>
+</span></span><span class="line"><span class="cl">yum install -y kubelet kubeadm kubectl -y
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 配置kubectl命令补全</span>
+</span></span><span class="line"><span class="cl">yum install bash-completion -y
+</span></span><span class="line"><span class="cl">kubectl completion bash &gt; /etc/profile.d/kubectl_completion.sh
+</span></span><span class="line"><span class="cl">. /etc/profile.d/kubectl_completion.sh
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 启动kubelet服务</span>
+</span></span><span class="line"><span class="cl">systemctl start kubelet
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 设置kubelet开机自启</span>
+</span></span><span class="line"><span class="cl">systemctl <span class="nb">enable</span> kubelet 
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="33-准备启动镜像">3.3 准备启动镜像</h3>
 <blockquote>
@@ -4060,13 +4058,13 @@ systemctl <span class="nb">enable</span> kubelet
 </span><span class="lnt">6
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubeadm config images list --kubernetes-version<span class="o">=</span>v1.28.2
- 
-kubeadm config images list --image-repository registry.aliyuncs.com/google_containers --kubernetes-version<span class="o">=</span>v1.28.2
-
-<span class="c1"># 可能会卡在这里，加--v=5查看日志，可忽略该步，直接执行下面的kubeadm init xxx</span>
-kubeadm config images pull --image-repository registry.aliyuncs.com/google_containers --kubernetes-version<span class="o">=</span>v1.28.2 --cri-socket<span class="o">=</span>unix:///var/run/cri-dockerd.sock
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubeadm config images list --kubernetes-version<span class="o">=</span>v1.28.2
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl">kubeadm config images list --image-repository registry.aliyuncs.com/google_containers --kubernetes-version<span class="o">=</span>v1.28.2
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 可能会卡在这里，加--v=5查看日志，可忽略该步，直接执行下面的kubeadm init xxx</span>
+</span></span><span class="line"><span class="cl">kubeadm config images pull --image-repository registry.aliyuncs.com/google_containers --kubernetes-version<span class="o">=</span>v1.28.2 --cri-socket<span class="o">=</span>unix:///var/run/cri-dockerd.sock
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="34-初始化master结点">3.4 初始化Master结点</h3>
 <blockquote>
@@ -4101,32 +4099,32 @@ kubeadm config images pull --image-repository registry.aliyuncs.com/google_conta
 </span><span class="lnt">25
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubeadm init --kubernetes-version=v1.28.2  --image-repository registry.aliyuncs.com/google_containers --cri-socket=unix:///var/run/cri-dockerd.sock</span>
-
-<span class="c1"># 按照提示完成以下配置</span>
-....
-Your Kubernetes control-plane has initialized successfully!
-
-To start using your cluster, you need to run the following as a regular user:
-
-  mkdir -p <span class="nv">$HOME</span>/.kube
-  sudo cp -i /etc/kubernetes/admin.conf <span class="nv">$HOME</span>/.kube/config
-  sudo chown <span class="k">$(</span>id -u<span class="k">)</span>:<span class="k">$(</span>id -g<span class="k">)</span> <span class="nv">$HOME</span>/.kube/config
-
-Alternatively, <span class="k">if</span> you are the root user, you can run:
-
-  <span class="nb">export</span> <span class="nv">KUBECONFIG</span><span class="o">=</span>/etc/kubernetes/admin.conf
-
-You should now deploy a pod network to the cluster.
-Run <span class="s2">&#34;kubectl apply -f [podnetwork].yaml&#34;</span> with one of the options listed at:
-  https://kubernetes.io/docs/concepts/cluster-administration/addons/
-
-Then you can join any number of worker nodes by running the following on each as root:
-
-kubeadm join 192.168.198.129:6443 --token 3o9lba.lm3tk8w0muttgth7 <span class="se">\
-</span><span class="se"></span>        --discovery-token-ca-cert-hash sha256:4d8ba51c787dd9fdaf0060573a14ad25c85eba1dc08c1b5f2d91d823185fdb22
-....
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubeadm init --kubernetes-version=v1.28.2  --image-repository registry.aliyuncs.com/google_containers --cri-socket=unix:///var/run/cri-dockerd.sock</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 按照提示完成以下配置</span>
+</span></span><span class="line"><span class="cl">....
+</span></span><span class="line"><span class="cl">Your Kubernetes control-plane has initialized successfully!
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">To start using your cluster, you need to run the following as a regular user:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  mkdir -p <span class="nv">$HOME</span>/.kube
+</span></span><span class="line"><span class="cl">  sudo cp -i /etc/kubernetes/admin.conf <span class="nv">$HOME</span>/.kube/config
+</span></span><span class="line"><span class="cl">  sudo chown <span class="k">$(</span>id -u<span class="k">)</span>:<span class="k">$(</span>id -g<span class="k">)</span> <span class="nv">$HOME</span>/.kube/config
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Alternatively, <span class="k">if</span> you are the root user, you can run:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nb">export</span> <span class="nv">KUBECONFIG</span><span class="o">=</span>/etc/kubernetes/admin.conf
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">You should now deploy a pod network to the cluster.
+</span></span><span class="line"><span class="cl">Run <span class="s2">&#34;kubectl apply -f [podnetwork].yaml&#34;</span> with one of the options listed at:
+</span></span><span class="line"><span class="cl">  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Then you can join any number of worker nodes by running the following on each as root:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">kubeadm join 192.168.198.129:6443 --token 3o9lba.lm3tk8w0muttgth7 <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>        --discovery-token-ca-cert-hash sha256:4d8ba51c787dd9fdaf0060573a14ad25c85eba1dc08c1b5f2d91d823185fdb22
+</span></span><span class="line"><span class="cl">....
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="35-将slave结点加入集群">3.5 将Slave结点加入集群</h3>
 <blockquote>
@@ -4141,12 +4139,12 @@ kubeadm join 192.168.198.129:6443 --token 3o9lba.lm3tk8w0muttgth7 <span class="s
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 加入worker结点</span>
-kubeadm join 192.168.198.129:6443 --token 3o9lba.lm3tk8w0muttgth7 --discovery-token-ca-cert-hash sha256:4d8ba51c787dd9fdaf0060573a14ad25c85eba1dc08c1b5f2d91d823185fdb22 --cri-socket<span class="o">=</span>unix:///var/run/cri-dockerd.sock
-
-<span class="c1"># 若忘记，可在master结点执行以下命令，重新获取</span>
-kubeadm token create --print-join-command
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 加入worker结点</span>
+</span></span><span class="line"><span class="cl">kubeadm join 192.168.198.129:6443 --token 3o9lba.lm3tk8w0muttgth7 --discovery-token-ca-cert-hash sha256:4d8ba51c787dd9fdaf0060573a14ad25c85eba1dc08c1b5f2d91d823185fdb22 --cri-socket<span class="o">=</span>unix:///var/run/cri-dockerd.sock
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 若忘记，可在master结点执行以下命令，重新获取</span>
+</span></span><span class="line"><span class="cl">kubeadm token create --print-join-command
+</span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>在Master结点执行查看结点状态命令，Master和Slave都处于<code>NotReady</code>状态</p>
@@ -4160,12 +4158,12 @@ kubeadm token create --print-join-command
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubectl get nodes</span>
-NAME     STATUS     ROLES           AGE     VERSION
-apple    NotReady   control-plane   3m47s   v1.28.2
-banana   NotReady   &lt;none&gt;          2m29s   v1.28.2
-cherry   NotReady   &lt;none&gt;          17s     v1.28.2
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubectl get nodes</span>
+</span></span><span class="line"><span class="cl">NAME     STATUS     ROLES           AGE     VERSION
+</span></span><span class="line"><span class="cl">apple    NotReady   control-plane   3m47s   v1.28.2
+</span></span><span class="line"><span class="cl">banana   NotReady   &lt;none&gt;          2m29s   v1.28.2
+</span></span><span class="line"><span class="cl">cherry   NotReady   &lt;none&gt;          17s     v1.28.2
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="36-安装cni网络接口插件">3.6 安装CNI网络接口插件</h3>
 <div class="details admonition note open">
@@ -4192,12 +4190,12 @@ cherry   NotReady   &lt;none&gt;          17s     v1.28.2
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="c1"># 安装wget命令</span>
-yum install -y wget
-
-<span class="c1"># 下载Calico插件部署yaml</span>
-wget https://docs.projectcalico.org/manifests/calico.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1"># 安装wget命令</span>
+</span></span><span class="line"><span class="cl">yum install -y wget
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 下载Calico插件部署yaml</span>
+</span></span><span class="line"><span class="cl">wget https://docs.projectcalico.org/manifests/calico.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>修改calico.yaml中CALICO_IPV4POOL_CIDR参数，该配置参数值应与Pod网段<code>pod-network-cidr</code>一致，若kubectl init中未指定<code>pod-network-cidr</code>,默认Pod网段为<code>10.244.0.0/16</code>，此配置默认为注释需要取消</p>
 <div class="highlight"><div class="chroma">
@@ -4212,15 +4210,15 @@ wget https://docs.projectcalico.org/manifests/calico.yaml
 </span><span class="lnt">8
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh">vi calico.yaml
-
-<span class="c1"># 修改后如下</span>
-···
-<span class="c1"># no effect. This should fall within `--cluster-cidr`.</span>
-- name: CALICO_IPV4POOL_CIDR
-  value: <span class="s2">&#34;10.244.0.0/16&#34;</span>
-···
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">vi calico.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 修改后如下</span>
+</span></span><span class="line"><span class="cl">···
+</span></span><span class="line"><span class="cl"><span class="c1"># no effect. This should fall within `--cluster-cidr`.</span>
+</span></span><span class="line"><span class="cl">- name: CALICO_IPV4POOL_CIDR
+</span></span><span class="line"><span class="cl">  value: <span class="s2">&#34;10.244.0.0/16&#34;</span>
+</span></span><span class="line"><span class="cl">···
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>因docker.io国内访问受限，需修改默认拉取的镜像地址，通过其他镜像站加速，这里使用华为云</p>
 <div class="highlight"><div class="chroma">
@@ -4229,9 +4227,9 @@ wget https://docs.projectcalico.org/manifests/calico.yaml
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="c1"># 执行全局sed替换</span>
-sed -i <span class="s1">&#39;s/docker.io/swr.cn-north-4.myhuaweicloud.com\/ddn-k8s\/docker.io/g&#39;</span> calico.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1"># 执行全局sed替换</span>
+</span></span><span class="line"><span class="cl">sed -i <span class="s1">&#39;s/docker.io/swr.cn-north-4.myhuaweicloud.com\/ddn-k8s\/docker.io/g&#39;</span> calico.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>部署安装Calico插件，因拉取镜像慢，需等待一段时间再观察Pod状态</p>
 <div class="highlight"><div class="chroma">
@@ -4257,26 +4255,26 @@ sed -i <span class="s1">&#39;s/docker.io/swr.cn-north-4.myhuaweicloud.com\/ddn-k
 </span><span class="lnt">19
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="c1"># 部署calico插件</span>
-kubectl apply -f calico.yaml
-
-<span class="c1"># 查看kube-system命名空间Pod状态</span>
-<span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubectl get pods -n kube-system</span>
-NAME                                       READY   STATUS    RESTARTS      AGE
-calico-kube-controllers-665548954f-9qlzn   1/1     Running   <span class="m">0</span>             6m43s
-calico-node-c66l9                          1/1     Running   <span class="m">0</span>             6m43s
-calico-node-mjblm                          1/1     Running   <span class="m">0</span>             6m43s
-calico-node-xtwbc                          1/1     Running   <span class="m">0</span>             6m43s
-coredns-66f779496c-9996t                   1/1     Running   <span class="m">0</span>             31h
-coredns-66f779496c-ft72m                   1/1     Running   <span class="m">0</span>             31h
-etcd-apple                                 1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
-kube-apiserver-apple                       1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
-kube-controller-manager-apple              1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
-kube-proxy-brb6b                           1/1     Running   <span class="m">2</span> <span class="o">(</span>87m ago<span class="o">)</span>   31h
-kube-proxy-f9zlq                           1/1     Running   <span class="m">2</span> <span class="o">(</span>87m ago<span class="o">)</span>   31h
-kube-proxy-s2blk                           1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
-kube-scheduler-apple                       1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1"># 部署calico插件</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f calico.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看kube-system命名空间Pod状态</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubectl get pods -n kube-system</span>
+</span></span><span class="line"><span class="cl">NAME                                       READY   STATUS    RESTARTS      AGE
+</span></span><span class="line"><span class="cl">calico-kube-controllers-665548954f-9qlzn   1/1     Running   <span class="m">0</span>             6m43s
+</span></span><span class="line"><span class="cl">calico-node-c66l9                          1/1     Running   <span class="m">0</span>             6m43s
+</span></span><span class="line"><span class="cl">calico-node-mjblm                          1/1     Running   <span class="m">0</span>             6m43s
+</span></span><span class="line"><span class="cl">calico-node-xtwbc                          1/1     Running   <span class="m">0</span>             6m43s
+</span></span><span class="line"><span class="cl">coredns-66f779496c-9996t                   1/1     Running   <span class="m">0</span>             31h
+</span></span><span class="line"><span class="cl">coredns-66f779496c-ft72m                   1/1     Running   <span class="m">0</span>             31h
+</span></span><span class="line"><span class="cl">etcd-apple                                 1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
+</span></span><span class="line"><span class="cl">kube-apiserver-apple                       1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
+</span></span><span class="line"><span class="cl">kube-controller-manager-apple              1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
+</span></span><span class="line"><span class="cl">kube-proxy-brb6b                           1/1     Running   <span class="m">2</span> <span class="o">(</span>87m ago<span class="o">)</span>   31h
+</span></span><span class="line"><span class="cl">kube-proxy-f9zlq                           1/1     Running   <span class="m">2</span> <span class="o">(</span>87m ago<span class="o">)</span>   31h
+</span></span><span class="line"><span class="cl">kube-proxy-s2blk                           1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
+</span></span><span class="line"><span class="cl">kube-scheduler-apple                       1/1     Running   <span class="m">2</span> <span class="o">(</span>88m ago<span class="o">)</span>   31h
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以看到，Kubernetes集群的核心组件都已正常工作，在Master结点可查看集群结点都处于<code>Ready</code>状态</p>
 <div class="highlight"><div class="chroma">
@@ -4288,12 +4286,12 @@ kube-scheduler-apple                       1/1     Running   <span class="m">2</
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubectl get nodes </span>
-NAME     STATUS   ROLES           AGE   VERSION
-apple    Ready    control-plane   32h   v1.28.2
-banana   Ready    &lt;none&gt;          32h   v1.28.2
-cherry   Ready    &lt;none&gt;          32h   v1.28.2
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="o">[</span>root@apple ~<span class="o">]</span><span class="c1"># kubectl get nodes </span>
+</span></span><span class="line"><span class="cl">NAME     STATUS   ROLES           AGE   VERSION
+</span></span><span class="line"><span class="cl">apple    Ready    control-plane   32h   v1.28.2
+</span></span><span class="line"><span class="cl">banana   Ready    &lt;none&gt;          32h   v1.28.2
+</span></span><span class="line"><span class="cl">cherry   Ready    &lt;none&gt;          32h   v1.28.2
+</span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>到这里，一个单Master双Slave的Kubernetes集群就搭建完成啦！</p>

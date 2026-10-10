@@ -8,16 +8,16 @@
         <title>Tekton 本地部署与实践笔记 - LeoYim&#39;s Blog</title><meta name="Description" content="在 Docker Desktop 内置 Kubernetes（kind 内核）上部署 Tekton Pipelines v1.6.0 与 Dashboard，跑通 git-clone → analyze → report 示例流水线；含 cgr.dev 镜像坑、一键恢复脚本与 Dashboard 只读修复。"><meta property="og:title" content="Tekton 本地部署与实践笔记" />
 <meta property="og:description" content="在 Docker Desktop 内置 Kubernetes（kind 内核）上部署 Tekton Pipelines v1.6.0 与 Dashboard，跑通 git-clone → analyze → report 示例流水线；含 cgr.dev 镜像坑、一键恢复脚本与 Dashboard 只读修复。" />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="http://leoyim.cn/tekton-local-deploy-practice/" /><meta property="og:image" content="http://leoyim.cn/tekton-local-deploy-practice/01-framework-tekton-arch.png"/><meta property="article:section" content="posts" />
+<meta property="og:url" content="http://leoyim.cn/tekton-local-deploy-practice/" /><meta property="og:image" content="http://leoyim.cn/tekton-local-deploy-practice/tekton.png"/><meta property="article:section" content="posts" />
 <meta property="article:published_time" content="2026-08-07T19:00:00+08:00" />
 <meta property="article:modified_time" content="2026-08-20T13:36:00+08:00" />
 
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="http://leoyim.cn/tekton-local-deploy-practice/01-framework-tekton-arch.png"/>
+<meta name="twitter:image" content="http://leoyim.cn/tekton-local-deploy-practice/tekton.png"/>
 <meta name="twitter:title" content="Tekton 本地部署与实践笔记"/>
 <meta name="twitter:description" content="在 Docker Desktop 内置 Kubernetes（kind 内核）上部署 Tekton Pipelines v1.6.0 与 Dashboard，跑通 git-clone → analyze → report 示例流水线；含 cgr.dev 镜像坑、一键恢复脚本与 Dashboard 只读修复。"/>
 <meta name="application-name" content="LeoYim">
-<meta name="apple-mobile-web-app-title" content="LeoYim"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://leoyim.cn/tekton-local-deploy-practice/" /><link rel="prev" href="http://leoyim.cn/jenkins-jvm-monitoring-dashboard/" /><link rel="next" href="http://leoyim.cn/publish-html-as-blog-post/" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css"><link rel="stylesheet" href="/css/style.min.162a6d410bf0acd35ebdbfa383c6b220.css" integrity="md5-FiptQQvwrNNevb&#43;jg8ayIA=="><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><script type="application/ld+json">
+<meta name="apple-mobile-web-app-title" content="LeoYim"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://leoyim.cn/tekton-local-deploy-practice/" /><link rel="prev" href="http://leoyim.cn/jenkins-jvm-monitoring-dashboard/" /><link rel="next" href="http://leoyim.cn/publish-html-as-blog-post/" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css"><link rel="stylesheet" href="/css/style.min.a2912df7b279c3529df606cc8874bbb2.css" integrity="md5-opEt97J5w1Kd9gbMiHS7sg=="><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><script type="application/ld+json">
     {
         "@context": "http://schema.org",
         "@type": "BlogPosting",
@@ -28,9 +28,9 @@
             "@id": "http:\/\/leoyim.cn\/tekton-local-deploy-practice\/"
         },"image": [{
                             "@type": "ImageObject",
-                            "url": "http:\/\/leoyim.cn\/tekton-local-deploy-practice\/01-framework-tekton-arch.png",
-                            "width":  1216 ,
-                            "height":  832 
+                            "url": "http:\/\/leoyim.cn\/tekton-local-deploy-practice\/tekton.png",
+                            "width":  2111 ,
+                            "height":  750 
                         }],"genre": "posts","keywords": "tekton, kubernetes, cicd, devops, 实践笔记","wordcount":  4395 ,
         "url": "http:\/\/leoyim.cn\/tekton-local-deploy-practice\/","datePublished": "2026-08-07T19:00:00+08:00","dateModified": "2026-08-20T13:36:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
@@ -113,10 +113,10 @@
         </div><div class="featured-image"><img
         class="lazyload"
         src="/svg/loading.min.svg"
-        data-src="/tekton-local-deploy-practice/01-framework-tekton-arch.png"
-        data-srcset="/tekton-local-deploy-practice/01-framework-tekton-arch.png, /tekton-local-deploy-practice/01-framework-tekton-arch.png 1.5x, /tekton-local-deploy-practice/01-framework-tekton-arch.png 2x"
+        data-src="/tekton-local-deploy-practice/tekton.png"
+        data-srcset="/tekton-local-deploy-practice/tekton.png, /tekton-local-deploy-practice/tekton.png 1.5x, /tekton-local-deploy-practice/tekton.png 2x"
         data-sizes="auto"
-        alt="/tekton-local-deploy-practice/01-framework-tekton-arch.png"
+        alt="/tekton-local-deploy-practice/tekton.png"
         title="在 Docker Desktop 内置 Kubernetes（kind 内核）上部署 Tekton Pipelines v1.6.0 与 Dashboard，跑通 git-clone → analyze → report 示例流水线；含 cgr.dev 镜像坑、一键恢复脚本与 Dashboard 只读修复。" /></div><div class="details toc" id="toc-static"  kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -173,8 +173,8 @@
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li>部署到命名空间 <code>tekton-pipelines</code> 与 <code>tekton-pipelines-resolvers</code></li>
@@ -185,9 +185,9 @@
         class="lazyload"
         src="/svg/loading.min.svg"
         data-src="01-framework-tekton-arch.png"
-        data-srcset="01-framework-tekton-arch.png, 01-framework-tekton-arch.png 1.5x, 01-framework-tekton-arch.png 2x"
+        data-srcset="/tekton-local-deploy-practice/01-framework-tekton-arch.png, 01-framework-tekton-arch.png 1.5x, /tekton-local-deploy-practice/01-framework-tekton-arch.png 2x"
         data-sizes="auto"
-        alt="01-framework-tekton-arch.png"
+        alt="/tekton-local-deploy-practice/01-framework-tekton-arch.png"
         title="Tekton 本地部署架构总览" /></p>
 <blockquote>
 <p>图 1：本地 Tekton 部署架构总览（组件与命名空间示意；Dashboard 实际端口为 <code>9097</code>）。</p>
@@ -203,10 +203,10 @@
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">tkn version
-<span class="c1"># Client version: 0.45.0</span>
-<span class="c1"># Pipeline version: v1.6.0</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tkn version
+</span></span><span class="line"><span class="cl"><span class="c1"># Client version: 0.45.0</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Pipeline version: v1.6.0</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="4-五项验收验证全部通过-">4. 五项验收验证（全部通过 ✅）</h2>
 <table>
@@ -259,12 +259,12 @@
 </span><span class="lnt">5
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines <span class="se">\
-</span><span class="se"></span>  --type<span class="o">=</span>json <span class="se">\
-</span><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
-
-kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  --type<span class="o">=</span>json <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启后 Task 立即恢复正常。</p>
 <p><strong>教训</strong>：遇到 <code>place-scripts</code> 拉取 busybox 失败，不要去改 Task 写法，要从控制器 <code>-shell-image</code> 入手。</p>
@@ -276,8 +276,8 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f https://github.com/tektoncd/dashboard/releases/download/v0.71.0/release.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f https://github.com/tektoncd/dashboard/releases/download/v0.71.0/release.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li>部署到 <code>tekton-pipelines</code>，Service 名为 <code>tekton-dashboard</code>，端口 <code>9097</code></li>
@@ -289,8 +289,8 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>浏览器访问 <strong>http://localhost:9097</strong> 即可看到 Pipeline / Task / TaskRun 等资源的图形界面。若转发随终端会话断开，重跑上面那条命令即可恢复。</p>
 <h2 id="7-示例流水线-demo-pipeline体现价值">7. 示例流水线 demo-pipeline（体现价值）</h2>
@@ -301,9 +301,9 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback">git-clone  →  analyze-repo  →  report-summary
- (Catalog)      (自定义)          (自定义)
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">git-clone  →  analyze-repo  →  report-summary
+</span></span><span class="line"><span class="cl"> (Catalog)      (自定义)          (自定义)
+</span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li><strong>clone</strong>：直接复用 Tekton Catalog 官方 <code>git-clone</code> Task，把仓库克隆进 Workspace</li>
@@ -359,25 +359,25 @@ kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelin
 </span><span class="lnt">18
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># 部署核心组件</span>
-kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
-
-<span class="c1"># 查看 Tekton Pod</span>
-kubectl get pods -n tekton-pipelines -o wide
-
-<span class="c1"># tkn 查询</span>
-tkn task list
-tkn pipelinerun list
-tkn pipelinerun logs &lt;name&gt;
-
-<span class="c1"># 修复 cgr.dev 镜像问题</span>
-kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
-</span><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
-kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
-
-<span class="c1"># Dashboard 端口转发</span>
-kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 部署核心组件</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看 Tekton Pod</span>
+</span></span><span class="line"><span class="cl">kubectl get pods -n tekton-pipelines -o wide
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># tkn 查询</span>
+</span></span><span class="line"><span class="cl">tkn task list
+</span></span><span class="line"><span class="cl">tkn pipelinerun list
+</span></span><span class="line"><span class="cl">tkn pipelinerun logs &lt;name&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 修复 cgr.dev 镜像问题</span>
+</span></span><span class="line"><span class="cl">kubectl patch deployment tekton-pipelines-controller -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/9&#34;,&#34;value&#34;:&#34;docker.io/library/busybox:1.36.1&#34;}]&#39;</span>
+</span></span><span class="line"><span class="cl">kubectl rollout restart deployment/tekton-pipelines-controller -n tekton-pipelines
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Dashboard 端口转发</span>
+</span></span><span class="line"><span class="cl">kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="9-后续可扩展方向">9. 后续可扩展方向</h2>
 <ul>
@@ -440,11 +440,11 @@ kubectl port-forward -n tekton-pipelines svc/tekton-dashboard 9097:9097
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl get pods -n tekton-pipelines -o wide
-kubectl get ns
-kubectl config current-context      <span class="c1"># 应为 docker-desktop</span>
-kubectl get nodes
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get pods -n tekton-pipelines -o wide
+</span></span><span class="line"><span class="cl">kubectl get ns
+</span></span><span class="line"><span class="cl">kubectl config current-context      <span class="c1"># 应为 docker-desktop</span>
+</span></span><span class="line"><span class="cl">kubectl get nodes
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="102-一键恢复脚本--wsl2-迁移">10.2 一键恢复脚本 + WSL2 迁移</h3>
 <p>裸 <code>kubectl apply</code> 远程 URL 的方案，一旦集群被硬重置就一切归零。因此把恢复流程固化为脚本，并迁入 WSL2 Ubuntu（跑 kubectl 比走 <code>/mnt/d</code> 更快）：</p>
@@ -464,11 +464,11 @@ kubectl get nodes
 </span><span class="lnt">4
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="c1"># WSL2 终端</span>
-<span class="nb">cd</span> ~/tekton
-bash tekton-install.sh     <span class="c1"># 集群被硬重置时一键还原（平时可跳过，纯验证用）</span>
-bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，浏览器开 http://localhost:9097</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># WSL2 终端</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> ~/tekton
+</span></span><span class="line"><span class="cl">bash tekton-install.sh     <span class="c1"># 集群被硬重置时一键还原（平时可跳过，纯验证用）</span>
+</span></span><span class="line"><span class="cl">bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，浏览器开 http://localhost:9097</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>注意：Dashboard 默认是<strong>只读部署</strong>（见 10.3），<code>tekton-install.sh</code> 目前只还原「能看」，如需界面可写，恢复后再跑 10.3 的两步。</p>
@@ -518,36 +518,36 @@ bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，
 </span><span class="lnt">29
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f - <span class="s">&lt;&lt;&#39;EOF&#39;
-</span><span class="s">apiVersion: rbac.authorization.k8s.io/v1
-</span><span class="s">kind: ClusterRole
-</span><span class="s">metadata:
-</span><span class="s">  name: tekton-dashboard-edit
-</span><span class="s">rules:
-</span><span class="s">  - apiGroups: [&#34;tekton.dev&#34;]
-</span><span class="s">    resources: [&#34;*&#34;]
-</span><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
-</span><span class="s">  - apiGroups: [&#34;&#34;]
-</span><span class="s">    resources: [&#34;pods&#34;,&#34;pods/log&#34;,&#34;configmaps&#34;,&#34;secrets&#34;,&#34;persistentvolumeclaims&#34;,&#34;services&#34;]
-</span><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
-</span><span class="s">  - apiGroups: [&#34;batch&#34;]
-</span><span class="s">    resources: [&#34;jobs&#34;]
-</span><span class="s">    verbs: [&#34;*&#34;]
-</span><span class="s">---
-</span><span class="s">apiVersion: rbac.authorization.k8s.io/v1
-</span><span class="s">kind: ClusterRoleBinding
-</span><span class="s">metadata:
-</span><span class="s">  name: tekton-dashboard-edit-binding
-</span><span class="s">roleRef:
-</span><span class="s">  apiGroup: rbac.authorization.k8s.io
-</span><span class="s">  kind: ClusterRole
-</span><span class="s">  name: tekton-dashboard-edit
-</span><span class="s">subjects:
-</span><span class="s">  - kind: ServiceAccount
-</span><span class="s">    name: tekton-dashboard
-</span><span class="s">    namespace: tekton-pipelines
-</span><span class="s">EOF</span>
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f - <span class="s">&lt;&lt;&#39;EOF&#39;
+</span></span></span><span class="line"><span class="cl"><span class="s">apiVersion: rbac.authorization.k8s.io/v1
+</span></span></span><span class="line"><span class="cl"><span class="s">kind: ClusterRole
+</span></span></span><span class="line"><span class="cl"><span class="s">metadata:
+</span></span></span><span class="line"><span class="cl"><span class="s">  name: tekton-dashboard-edit
+</span></span></span><span class="line"><span class="cl"><span class="s">rules:
+</span></span></span><span class="line"><span class="cl"><span class="s">  - apiGroups: [&#34;tekton.dev&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    resources: [&#34;*&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">  - apiGroups: [&#34;&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    resources: [&#34;pods&#34;,&#34;pods/log&#34;,&#34;configmaps&#34;,&#34;secrets&#34;,&#34;persistentvolumeclaims&#34;,&#34;services&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    verbs: [&#34;get&#34;,&#34;list&#34;,&#34;watch&#34;,&#34;create&#34;,&#34;update&#34;,&#34;patch&#34;,&#34;delete&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">  - apiGroups: [&#34;batch&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    resources: [&#34;jobs&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">    verbs: [&#34;*&#34;]
+</span></span></span><span class="line"><span class="cl"><span class="s">---
+</span></span></span><span class="line"><span class="cl"><span class="s">apiVersion: rbac.authorization.k8s.io/v1
+</span></span></span><span class="line"><span class="cl"><span class="s">kind: ClusterRoleBinding
+</span></span></span><span class="line"><span class="cl"><span class="s">metadata:
+</span></span></span><span class="line"><span class="cl"><span class="s">  name: tekton-dashboard-edit-binding
+</span></span></span><span class="line"><span class="cl"><span class="s">roleRef:
+</span></span></span><span class="line"><span class="cl"><span class="s">  apiGroup: rbac.authorization.k8s.io
+</span></span></span><span class="line"><span class="cl"><span class="s">  kind: ClusterRole
+</span></span></span><span class="line"><span class="cl"><span class="s">  name: tekton-dashboard-edit
+</span></span></span><span class="line"><span class="cl"><span class="s">subjects:
+</span></span></span><span class="line"><span class="cl"><span class="s">  - kind: ServiceAccount
+</span></span></span><span class="line"><span class="cl"><span class="s">    name: tekton-dashboard
+</span></span></span><span class="line"><span class="cl"><span class="s">    namespace: tekton-pipelines
+</span></span></span><span class="line"><span class="cl"><span class="s">EOF</span>
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>② 把 <code>--read-only=true</code> 改为 <code>false</code> 并重启：</p>
 <div class="highlight"><div class="chroma">
@@ -557,10 +557,10 @@ bash tekton-forward.sh     <span class="c1"># 另开终端：转发 Dashboard，
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl patch deployment tekton-dashboard -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
-</span><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/8&#34;,&#34;value&#34;:&#34;--read-only=false&#34;}]&#39;</span>
-kubectl rollout restart deployment/tekton-dashboard -n tekton-pipelines
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch deployment tekton-dashboard -n tekton-pipelines --type<span class="o">=</span>json <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -p<span class="o">=</span><span class="s1">&#39;[{&#34;op&#34;:&#34;replace&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/args/8&#34;,&#34;value&#34;:&#34;--read-only=false&#34;}]&#39;</span>
+</span></span><span class="line"><span class="cl">kubectl rollout restart deployment/tekton-dashboard -n tekton-pipelines
+</span></span></code></pre></td></tr></table>
 </div>
 </div><p>刷新 http://localhost:9097，Read Only 提示消失即生效。该改动存于 etcd，Pod 重启不丢；但<strong>集群被硬重置后会回来</strong>，届时需要重跑这两步（或把它并进 <code>tekton-install.sh</code>）。</p>
 <h3 id="104-demo-pipelineyaml-重建">10.4 demo-pipeline.yaml 重建</h3>
@@ -572,9 +572,9 @@ kubectl rollout restart deployment/tekton-dashboard -n tekton-pipelines
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash">kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
-kubectl apply -f demo-pipeline.yaml
-</code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f https://raw.githubusercontent.com/tektoncd/catalog/main/task/git-clone/0.9/git-clone.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -f demo-pipeline.yaml
+</span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="附录关键经验教训清单">附录：关键经验教训清单</h2>
 <ul>
@@ -619,7 +619,7 @@ kubectl apply -f demo-pipeline.yaml
                 Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
             </noscript></div></article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.88.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.10"><i class="far fa-kiss-wink-heart fa-fw"></i> LoveIt</a>
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.107.0">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.10"><i class="far fa-kiss-wink-heart fa-fw"></i> LoveIt</a>
                 </div><div class="footer-line"><i class="far fa-copyright fa-fw"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="mailto:leo.yanwb@outlook.com" target="_blank">leoyim</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span><span class="icp-splitter">&nbsp;|&nbsp;</span><br class="icp-br"/>
                     <span class="icp"><a href='http://beian.miit.gov.cn/'>豫ICP备2023037428号-1</a></span></div>
         </div>
@@ -636,5 +636,5 @@ kubectl apply -f demo-pipeline.yaml
             </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
                 <i class="fas fa-comment fa-fw"></i>
             </a>
-        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/css/lightgallery.min.css"><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/object-fit-images@3.2.4/dist/ofi.min.js"></script><script type="text/javascript" src="https://leoyim.disqus.com/embed.js" defer></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/smooth-scroll@16.1.3/dist/smooth-scroll.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.37.1/dist/autocomplete.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/algoliasearch@4.2.0/dist/algoliasearch-lite.umd.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.2.2/lazysizes.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/twemoji@13.0.0/dist/twemoji.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/js/lightgallery.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.2.0/dist/lg-zoom.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clipboard@2.0.6/dist/clipboard.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.0/sharer.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":1000},"comment":{},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"search":{"algoliaAppID":"YFBNEDZD4V","algoliaIndex":"index.zh-cn","algoliaSearchKey":"7ba668fbb896bf1350eb7d0fc3e4f394","highlightTag":"em","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"algolia"},"twemoji":true};</script><script type="text/javascript" src="/js/theme.min.7bc7989e979c4a19d97db3ab311a80fe.js" integrity="md5-e8eYnpecShnZfbOrMRqA/g=="></script></body>
+        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/css/lightgallery.min.css"><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/object-fit-images@3.2.4/dist/ofi.min.js"></script><script type="text/javascript" src="https://leoyim.disqus.com/embed.js" defer></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/smooth-scroll@16.1.3/dist/smooth-scroll.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.37.1/dist/autocomplete.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lunr@2.3.8/lunr.min.js"></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.ed0a27121ddab004060c9428cdccae61.js" integrity="md5-7QonEh3asAQGDJQozcyuYQ=="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.bd8aa7ccc041e7cca817ad32e2a73110.js" integrity="md5-vYqnzMBB58yoF60y4qcxEA=="></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.2.2/lazysizes.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/twemoji@13.0.0/dist/twemoji.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/js/lightgallery.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.2.0/dist/lg-zoom.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clipboard@2.0.6/dist/clipboard.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.0/sharer.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":1000},"comment":{},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"},"twemoji":true};</script><script type="text/javascript" src="/js/theme.min.7bc7989e979c4a19d97db3ab311a80fe.js" integrity="md5-e8eYnpecShnZfbOrMRqA/g=="></script></body>
 </html>
