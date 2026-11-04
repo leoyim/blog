@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+        <title>使用 Whistle 拦截接口并模拟后端响应 - LeoYim&#39;s Blog</title><meta name="Description" content="用 Whistle 把指定接口的请求拦截在本机，直接返回模拟的 JSON 响应：安装启动、准备 mock 数据、配置规则、curl 与浏览器验证、接入本地前端项目，以及踩坑记录。"><meta property="og:title" content="使用 Whistle 拦截接口并模拟后端响应" />
+<meta property="og:description" content="用 Whistle 把指定接口的请求拦截在本机，直接返回模拟的 JSON 响应：安装启动、准备 mock 数据、配置规则、curl 与浏览器验证、接入本地前端项目，以及踩坑记录。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://leoyim.cn/whistle-mock-tutorial/" /><meta property="og:image" content="http://leoyim.cn/whistle-mock-tutorial/featured-image.png"/><meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2026-11-04T10:00:00+08:00" />
+<meta property="article:modified_time" content="2026-11-04T10:00:00+08:00" />
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="http://leoyim.cn/whistle-mock-tutorial/featured-image.png"/>
+<meta name="twitter:title" content="使用 Whistle 拦截接口并模拟后端响应"/>
+<meta name="twitter:description" content="用 Whistle 把指定接口的请求拦截在本机，直接返回模拟的 JSON 响应：安装启动、准备 mock 数据、配置规则、curl 与浏览器验证、接入本地前端项目，以及踩坑记录。"/>
+<meta name="application-name" content="LeoYim">
+<meta name="apple-mobile-web-app-title" content="LeoYim"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://leoyim.cn/whistle-mock-tutorial/" /><link rel="prev" href="http://leoyim.cn/jev-ai-analysis/" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css"><link rel="stylesheet" href="/css/style.min.a2912df7b279c3529df606cc8874bbb2.css" integrity="md5-opEt97J5w1Kd9gbMiHS7sg=="><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css"><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "使用 Whistle 拦截接口并模拟后端响应",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/leoyim.cn\/whistle-mock-tutorial\/"
+        },"image": [{
+                            "@type": "ImageObject",
+                            "url": "http:\/\/leoyim.cn\/whistle-mock-tutorial\/featured-image.png",
+                            "width":  1080 ,
+                            "height":  534 
+                        }],"genre": "posts","keywords": "Whistle, Mock, 代理, 前端开发","wordcount":  3273 ,
+        "url": "http:\/\/leoyim.cn\/whistle-mock-tutorial\/","datePublished": "2026-11-04T10:00:00+08:00","dateModified": "2026-11-04T10:00:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+            "@type": "Organization",
+            "name": "leoyim","logo": "http:\/\/tvax1.sinaimg.cn\/large\/006aCS7gly1gupodmjm55j60cs0cswen02.jpg"},"author": {
+                "@type": "Person",
+                "name": "LeoYim"
+            },"description": "用 Whistle 把指定接口的请求拦截在本机，直接返回模拟的 JSON 响应：安装启动、准备 mock 数据、配置规则、curl 与浏览器验证、接入本地前端项目，以及踩坑记录。"
+    }
+    </script></head>
+    <body header-desktop="fixed" header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="LeoYim&#39;s Blog"><span class="header-title-pre"><i class='fab fa-pied-piper-alt'></i></span>JingShui</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/memos.html"> 记录 </a><a class="menu-item" href="https://github.com/leoyim" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i>  </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="LeoYim&#39;s Blog"><span class="header-title-pre"><i class='fab fa-pied-piper-alt'></i></span>JingShui</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/memos.html" title="">记录</a><a class="menu-item" href="https://github.com/leoyim" title="GitHub" rel="noopener noreffer" target="_blank"><i class='fab fa-github fa-fw'></i></a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw"></i>
+            </a></div>
+    </div>
+    <script>(function(i,s,o,g,r,a,m){i["DaoVoiceObject"]=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;a.charset="utf-8";m.parentNode.insertBefore(a,m)})(window,document,"script",('https:' == document.location.protocol ? 'https:' : 'http:') + "//widget.daovoice.io/widget/b3166d69.js","daovoice")</script>
+</header>
+<div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+</div>
+<div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+</div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animated flipInX">使用 Whistle 拦截接口并模拟后端响应</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="https://leoyim.cn" title="Author" target="_blank" rel="noopener noreffer author" class="author"><i class="fas fa-user-circle fa-fw"></i>LeoYim</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E5%B7%A5%E5%85%B7/"><i class="far fa-folder fa-fw"></i>工具</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw"></i>&nbsp;<time datetime="2026-11-04">2026-11-04</time>&nbsp;<i class="fas fa-pencil-alt fa-fw"></i>&nbsp;约 3273 字&nbsp;
+                <i class="far fa-clock fa-fw"></i>&nbsp;预计阅读 7 分钟&nbsp;</div>
+        </div><div class="featured-image"><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/whistle-mock-tutorial/featured-image.png"
+        data-srcset="/whistle-mock-tutorial/featured-image.png, /whistle-mock-tutorial/featured-image.png 1.5x, /whistle-mock-tutorial/featured-image.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/featured-image.png"
+        title="用 Whistle 把指定接口的请求拦截在本机，直接返回模拟的 JSON 响应：安装启动、准备 mock 数据、配置规则、curl 与浏览器验证、接入本地前端项目，以及踩坑记录。" /></div><div class="details toc" id="toc-static"  kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#前言">前言</a></li>
+    <li><a href="#0-环境与基本命令">0. 环境与基本命令</a></li>
+    <li><a href="#1-安装并启动">1. 安装并启动</a></li>
+    <li><a href="#2-准备模拟数据">2. 准备模拟数据</a></li>
+    <li><a href="#3-配置拦截规则">3. 配置拦截规则</a>
+      <ul>
+        <li><a href="#31-打开-rules-面板">3.1 打开 Rules 面板</a></li>
+        <li><a href="#32-新建一个规则文件">3.2 新建一个规则文件</a></li>
+        <li><a href="#33-写规则">3.3 写规则</a></li>
+        <li><a href="#34-保存">3.4 保存</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-验证">4. 验证</a>
+      <ul>
+        <li><a href="#41-抓包列表">4.1 抓包列表</a></li>
+        <li><a href="#42-看命中的规则">4.2 看命中的规则</a></li>
+        <li><a href="#43-响应原文">4.3 响应原文</a></li>
+        <li><a href="#44-浏览器">4.4 浏览器</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-让本地前端项目走-whistle">5. 让本地前端项目走 whistle</a>
+      <ul>
+        <li><a href="#方案-adev-server-转发到-whistle">方案 A：dev server 转发到 whistle</a></li>
+        <li><a href="#方案-b浏览器或系统代理">方案 B：浏览器或系统代理</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-踩过的坑">6. 踩过的坑</a></li>
+    <li><a href="#7-切回真实后端">7. 切回真实后端</a></li>
+    <li><a href="#8-速查">8. 速查</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h2 id="前言">前言</h2>
+<p>目标接口是 <code>http://baidu.com/getWeather?date=2026-11-04&amp;city=beijing</code>，要的效果是请求打到 whistle 就停住，直接吐回北京 2026-11-04 的天气 JSON。</p>
+<p>下面每条命令和每张截图都是在本机跑出来的。中途踩了几个坑，单独记在第 6 节。</p>
+<h2 id="0-环境与基本命令">0. 环境与基本命令</h2>
+<ul>
+<li>Windows 11，</li>
+<li>Node.js v22.22.2，</li>
+<li>whistle 2.10.13，版本差异界面细节可能会有出入。</li>
+</ul>
+<p><code>w2</code> 的常用子命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>w2 start</code></td>
+<td>后台启动，关掉终端也还在跑</td>
+</tr>
+<tr>
+<td><code>w2 run</code></td>
+<td>前台启动，日志直接打到终端，Ctrl+C 结束</td>
+</tr>
+<tr>
+<td><code>w2 stop</code></td>
+<td>停掉后台进程</td>
+</tr>
+<tr>
+<td><code>w2 restart</code></td>
+<td>重启。改过配置或装过插件之后用</td>
+</tr>
+<tr>
+<td><code>w2 status</code></td>
+<td>看进程在不在、监听哪个端口</td>
+</tr>
+<tr>
+<td><code>w2 proxy</code></td>
+<td>把系统代理指到 whistle，<code>w2 proxy 0</code> 关掉</td>
+</tr>
+<tr>
+<td><code>w2 ca</code></td>
+<td>装根证书，需要解 HTTPS 时才用</td>
+</tr>
+<tr>
+<td><code>w2 install &lt;插件名&gt;</code></td>
+<td>装插件，<code>uninstall</code> 是卸</td>
+</tr>
+</tbody>
+</table>
+<p>默认端口 8899，管理界面在 <code>http://127.0.0.1:8899/</code>。端口被占了就 <code>w2 start -p 9000</code> 换一个，之后 curl、浏览器代理、前端 proxy 配置里的端口都得跟着改。</p>
+<p>启动时还有几个参数偶尔用得上：<code>-S &lt;目录&gt;</code> 换配置存储位置，<code>-n 用户名 -w 密码</code> 给管理界面加登录（默认没有密码，局域网里谁都能进）。</p>
+<h2 id="1-安装并启动">1. 安装并启动</h2>
+<p>Whistle 是个 Node.js 写的本地代理，装完就能用，不需要后端配合。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm i -g whistle   <span class="c1"># 约 10 秒</span>
+</span></span><span class="line"><span class="cl">w2 --version       <span class="c1"># 2.10.13</span>
+</span></span><span class="line"><span class="cl">w2 start
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>启动成功后终端会打印可访问地址：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">[i] Whistle@2.10.13 started
+</span></span><span class="line"><span class="cl">[i] 1. Use your device to visit these URLs and note which one works:
+</span></span><span class="line"><span class="cl">       http://127.0.0.1:8899/
+</span></span><span class="line"><span class="cl">       ...
+</span></span><span class="line"><span class="cl">[i] 2. Set your device&#39;s HTTP PROXY to the working IP &amp; PORT(8899)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>浏览器打开 <code>http://127.0.0.1:8899/</code>，长这样就是起来了：</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/01-whistle-home.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/01-whistle-home.png, screenshots/01-whistle-home.png 1.5x, /whistle-mock-tutorial/screenshots/01-whistle-home.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/01-whistle-home.png"
+        title="whistle 首页" /></p>
+<p>左边四个入口。Network 是抓包列表，走过代理的请求都落在这儿；Rules 是规则配置，这次要动的就是它；Values 存变量和常量；最后一个是插件管理。</p>
+<h2 id="2-准备模拟数据">2. 准备模拟数据</h2>
+<p>新建一个 JSON 文件，内容就是假后端要返回的东西。放在 <code>mock/weather.json</code>：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;code&#34;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;message&#34;</span><span class="p">:</span> <span class="s2">&#34;success&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;city&#34;</span><span class="p">:</span> <span class="s2">&#34;beijing&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;cityName&#34;</span><span class="p">:</span> <span class="s2">&#34;北京&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;date&#34;</span><span class="p">:</span> <span class="s2">&#34;2026-11-04&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;week&#34;</span><span class="p">:</span> <span class="s2">&#34;星期三&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;weather&#34;</span><span class="p">:</span> <span class="s2">&#34;晴&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;weatherCode&#34;</span><span class="p">:</span> <span class="s2">&#34;100&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;temperature&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;current&#34;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;high&#34;</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;low&#34;</span><span class="p">:</span> <span class="mi">-2</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;unit&#34;</span><span class="p">:</span> <span class="s2">&#34;℃&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;humidity&#34;</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;wind&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;direction&#34;</span><span class="p">:</span> <span class="s2">&#34;西北风&#34;</span><span class="p">,</span> <span class="nt">&#34;scale&#34;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="nt">&#34;speed&#34;</span><span class="p">:</span> <span class="mi">12</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;aqi&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="mi">65</span><span class="p">,</span> <span class="nt">&#34;level&#34;</span><span class="p">:</span> <span class="s2">&#34;良&#34;</span><span class="p">,</span> <span class="nt">&#34;pm25&#34;</span><span class="p">:</span> <span class="mi">42</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;sunrise&#34;</span><span class="p">:</span> <span class="s2">&#34;06:47&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;sunset&#34;</span><span class="p">:</span> <span class="s2">&#34;17:12&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;tips&#34;</span><span class="p">:</span> <span class="s2">&#34;昼夜温差较大，早晚注意保暖；空气质量良，适合户外活动。&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;whistle-mock&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;mock&#34;</span><span class="p">:</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>存盘时注意编码选 UTF-8，否则中文会乱。后面规则里要用绝对路径引用它。</p>
+<h2 id="3-配置拦截规则">3. 配置拦截规则</h2>
+<h3 id="31-打开-rules-面板">3.1 打开 Rules 面板</h3>
+<p>点左侧 Rules。第一次进来顶部有一条黄色提示条，让你开启 HTTPS 抓包。这次全程走 HTTP，点 Got it 关掉就行。</p>
+<p>面板分三块：左边是规则文件列表，自带一个 <code>Default</code>；右边是编辑区；顶部工具栏有 <code>ON</code>（全局开关）、<code>Import</code>、<code>Export</code>、<code>Save</code>、<code>Create</code>、<code>Rename</code>、<code>Delete</code>。</p>
+<h3 id="32-新建一个规则文件">3.2 新建一个规则文件</h3>
+<p>点 Create，输入文件名 <code>mock-weather</code>，回车。左栏会多出这个文件，并且自动选中。</p>
+<p>我没直接用 <code>Default</code>。实测它的启用状态不可靠，<code>enabledCount</code> 是 0，规则存进去也不生效。新建一个名字清楚的规则文件更稳，顺便也方便按项目区分。</p>
+<h3 id="33-写规则">3.3 写规则</h3>
+<p>在右边编辑区输入（一行一条）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">baidu.com/getWeather file://E:/WorkBuddy/2026-11-04-09-57-42/whistle-mock-demo/mock/weather.json
+</span></span><span class="line"><span class="cl">weather.mock.test/getWeather file://E:/WorkBuddy/2026-11-04-09-57-42/whistle-mock-demo/mock/weather.json
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>第二行是留给浏览器验证的备用域名，原因见 6.4，不需要可以删。</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/02-rule-written.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/02-rule-written.png, screenshots/02-rule-written.png 1.5x, /whistle-mock-tutorial/screenshots/02-rule-written.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/02-rule-written.png"
+        title="写入规则" /></p>
+<p>语法就两段：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;匹配模式&gt;  &lt;协议&gt;://&lt;参数&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>本例取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>匹配模式</td>
+<td><code>baidu.com/getWeather</code></td>
+<td>域名加路径。不写协议头，也不写 query</td>
+</tr>
+<tr>
+<td>协议</td>
+<td><code>file://</code></td>
+<td>拿本地文件当响应体</td>
+</tr>
+<tr>
+<td>参数</td>
+<td><code>E:/.../weather.json</code></td>
+<td>绝对路径，Windows 下用正斜杠</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-保存">3.4 保存</h3>
+<p>点 Save。保存后左上角计数会变成 <code>Enabled Rules (1)</code>。</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/03-rule-saved.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/03-rule-saved.png, screenshots/03-rule-saved.png 1.5x, /whistle-mock-tutorial/screenshots/03-rule-saved.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/03-rule-saved.png"
+        title="保存规则" /></p>
+<p>这步最容易漏。写完不点 Save，内容只留在浏览器内存里，代理那边一点反应都没有。</p>
+<h2 id="4-验证">4. 验证</h2>
+<p>别急着看浏览器，先用 <code>curl</code> 强制走代理发一次，这样能排除掉浏览器自己的协议升级行为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -x http://127.0.0.1:8899 -i <span class="s2">&#34;http://baidu.com/getWeather?date=2026-11-04&amp;city=beijing&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>本机实测输出：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">HTTP/1.1 200 OK
+</span></span><span class="line"><span class="cl">server: Whistle
+</span></span><span class="line"><span class="cl">content-type: application/json; charset=utf-8
+</span></span><span class="line"><span class="cl">content-length: 686
+</span></span><span class="line"><span class="cl">Connection: keep-alive
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">  &#34;code&#34;: 0,
+</span></span><span class="line"><span class="cl">  &#34;message&#34;: &#34;success&#34;,
+</span></span><span class="line"><span class="cl">  &#34;data&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;city&#34;: &#34;beijing&#34;,
+</span></span><span class="line"><span class="cl">    &#34;cityName&#34;: &#34;北京&#34;,
+</span></span><span class="line"><span class="cl">    &#34;date&#34;: &#34;2026-11-04&#34;,
+</span></span><span class="line"><span class="cl">    &#34;week&#34;: &#34;星期三&#34;,
+</span></span><span class="line"><span class="cl">    &#34;weather&#34;: &#34;晴&#34;,
+</span></span><span class="line"><span class="cl">    ...
+</span></span><span class="line"><span class="cl">  }
+</span></span><span class="line"><span class="cl">}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这里有三个地方能说明请求根本没出去：状态码是 200（真实 baidu 的这个路径返回 404 或 301）；响应头是 <code>server: Whistle</code>，不是 <code>server: bfe/...</code>；<code>content-type</code> 是 <code>application/json</code>，whistle 按 <code>.json</code> 后缀自己推断的，没手动设。</p>
+<h3 id="41-抓包列表">4.1 抓包列表</h3>
+<p>切到 Network，列表里会出现这条请求：</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/04-network-list.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/04-network-list.png, screenshots/04-network-list.png 1.5x, /whistle-mock-tutorial/screenshots/04-network-list.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/04-network-list.png"
+        title="抓包列表" /></p>
+<p>看 <code>ServerIP</code> 列，值是 <code>127.0.0.1</code>。真实请求这里会是远端服务器 IP。</p>
+<h3 id="42-看命中的规则">4.2 看命中的规则</h3>
+<p>点中这一行，右侧 Overview 面板底部有 <code>All Rules</code>：</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/05-overview.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/05-overview.png, screenshots/05-overview.png 1.5x, /whistle-mock-tutorial/screenshots/05-overview.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/05-overview.png"
+        title="Overview 面板" /></p>
+<p>里面能看到 <code>Status Code: 200</code>、<code>Server IP: 127.0.0.1</code>、<code>Response Body: 686</code>（和文件字节数对得上），以及 <code>rule: baidu.com/getWeather file://...</code>，后面标着 <code>From File: mock-weather</code>。</p>
+<p>规则没生效时这一栏是空的，所以它比看浏览器靠谱。</p>
+<h3 id="43-响应原文">4.3 响应原文</h3>
+<p>切到 Inspectors，请求原文和响应原文都在，连响应头带完整 JSON：</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/06-inspectors.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/06-inspectors.png, screenshots/06-inspectors.png 1.5x, /whistle-mock-tutorial/screenshots/06-inspectors.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/06-inspectors.png"
+        title="Inspectors 面板" /></p>
+<h3 id="44-浏览器">4.4 浏览器</h3>
+<p>把浏览器代理指到 <code>127.0.0.1:8899</code>，直接访问接口地址，页面会把模拟的 JSON 渲染出来：</p>
+<p><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="screenshots/07-browser-response.png"
+        data-srcset="/whistle-mock-tutorial/screenshots/07-browser-response.png, screenshots/07-browser-response.png 1.5x, /whistle-mock-tutorial/screenshots/07-browser-response.png 2x"
+        data-sizes="auto"
+        alt="/whistle-mock-tutorial/screenshots/07-browser-response.png"
+        title="浏览器响应" /></p>
+<p>截图里访问的是 <code>http://weather.mock.test/getWeather</code>，不是 baidu.com。因为 <code>baidu.com</code> 在 Chrome 的 HSTS 预载列表里，浏览器会强行把它升级成 https，纯 HTTP 规则就命中不了。绕法见 6.4。</p>
+<h2 id="5-让本地前端项目走-whistle">5. 让本地前端项目走 whistle</h2>
+<p>规则配好了，但前端 dev server 不走代理的话，请求还是能绕过去直达后端。两种接法。</p>
+<h3 id="方案-adev-server-转发到-whistle">方案 A：dev server 转发到 whistle</h3>
+<p>以 Vite 为例：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="c1">// vite.config.ts
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kr">export</span> <span class="k">default</span> <span class="nx">defineConfig</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">server</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">proxy</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="s1">&#39;/api&#39;</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">target</span><span class="o">:</span> <span class="s1">&#39;http://127.0.0.1:8899&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">changeOrigin</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span>   <span class="c1">// 关键，别让 Host 被改写
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><code>changeOrigin: false</code> 这个别改。它保证 whistle 收到的 Host 还是 <code>localhost:5173</code>，你写的规则才能和浏览器地址栏里的 URL 对上。设成 <code>true</code> 之后 Host 变成 <code>127.0.0.1:8899</code>，规则全线失配。</p>
+<h3 id="方案-b浏览器或系统代理">方案 B：浏览器或系统代理</h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">w2 proxy                    <span class="c1"># 一键设置系统代理</span>
+</span></span><span class="line"><span class="cl">w2 proxy <span class="s2">&#34;127.0.0.1:8899&#34;</span>    <span class="c1"># 指定地址</span>
+</span></span><span class="line"><span class="cl">w2 proxy <span class="m">0</span>                   <span class="c1"># 关闭系统代理</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>可以再配个 SwitchyOmega 或 ZeroOmega，只代理目标域名。全局代理的话你所有流量都会灌进 whistle，抓包列表很快就没法看了。</p>
+<h2 id="6-踩过的坑">6. 踩过的坑</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>现象</th>
+<th>根因</th>
+<th>解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>w2 start</code> 显示 started，但 <code>w2 status</code> 说没实例，8899 也没监听</td>
+<td>守护进程被回收了</td>
+<td>改用 <code>w2 run</code> 前台跑，或者换普通终端执行 <code>w2 start</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>curl http://127.0.0.1:8899</code> 返回 502 <code>upstream connect failed</code></td>
+<td>系统里有 <code>HTTP_PROXY</code> 环境变量，请求被转给了别的代理</td>
+<td>加 <code>--noproxy '*'</code>，或 <code>unset http_proxy https_proxy</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>规则写成 <code>baidu.com/getWeather*</code> 反而匹配不上</td>
+<td>2.10.13 下路径尾部加 <code>*</code> 会让 query 部分匹配失败。不加通配符时，路径规则本来就会忽略 query</td>
+<td>直接写 <code>域名/路径</code>，别加 <code>*</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>curl 里生效，浏览器访问却是真实 404</td>
+<td><code>baidu.com</code> 被浏览器按 HSTS 升级成 https，whistle 只做隧道透传不解密，HTTP 规则命中不了</td>
+<td>换非 HSTS 域名验证（<code>weather.mock.test</code>）；或者开启 Enable HTTPS 并装 whistle 根证书</td>
+</tr>
+<tr>
+<td>5</td>
+<td>规则存了，<code>init</code> 接口也读到了，请求就是不生效</td>
+<td>规则文件处于未启用状态，<code>Enabled Rules (0)</code></td>
+<td>新建自己的规则文件并 Save，确认左上角计数 ≥ 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>找不到规则存哪</td>
+<td>2.10.x 把数据目录挪到了 <code>.WhistleAppData</code></td>
+<td><code>C:\Users\&lt;用户名&gt;\.WhistleAppData\.whistle\rules\files\</code>，文件形如 <code>0.mock-weather</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>前端 <code>fetch</code> 报跨域</td>
+<td>mock 响应默认不带 CORS 头</td>
+<td>规则后面追加 <code>resHeaders://{&quot;access-control-allow-origin&quot;:&quot;*&quot;}</code></td>
+</tr>
+</tbody>
+</table>
+<p>第 4 条还有个前因：whistle 自己也会把已知 HSTS 站点的 HTTP 请求 307 到 HTTPS。所以用 curl 验证永远最省事，它不会自作聪明改协议。</p>
+<h2 id="7-切回真实后端">7. 切回真实后端</h2>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>临时停用某条规则</td>
+<td>行首加 <code>#</code> 注释掉，Save</td>
+</tr>
+<tr>
+<td>全局停用</td>
+<td>点 Rules 工具栏的 <code>ON</code> 切成 <code>OFF</code></td>
+</tr>
+<tr>
+<td>完全不走代理</td>
+<td><code>w2 proxy 0</code>，前端删掉 <code>server.proxy</code></td>
+</tr>
+<tr>
+<td>停掉 whistle</td>
+<td><code>w2 stop</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-速查">8. 速查</h2>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装与启动</span>
+</span></span><span class="line"><span class="cl">npm i -g whistle
+</span></span><span class="line"><span class="cl">w2 start                                   <span class="c1"># 或 w2 run 前台调试</span>
+</span></span><span class="line"><span class="cl">w2 ca                                      <span class="c1"># 要抓 HTTPS 时才装根证书</span>
+</span></span><span class="line"><span class="cl">w2 proxy                                   <span class="c1"># 设置系统代理</span>
+</span></span><span class="line"><span class="cl">w2 proxy <span class="m">0</span>                                 <span class="c1"># 关闭系统代理</span>
+</span></span><span class="line"><span class="cl">w2 stop
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 验证，记得绕开系统代理变量</span>
+</span></span><span class="line"><span class="cl">curl --noproxy <span class="s1">&#39;*&#39;</span> -x http://127.0.0.1:8899 <span class="s2">&#34;http://目标域名/接口路径?参数&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>规则写法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># 静态文件
+</span></span><span class="line"><span class="cl">域名/路径                file:///绝对路径/xxx.json
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"># 内联响应体 + 状态码 + 延迟
+</span></span><span class="line"><span class="cl">域名/路径                resBody://{变量名} statusCode://500 reqDelay://800
+</span></span><span class="line"><span class="cl">域名/路径                resType://json resBody://(直接写内容)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"># 只改响应头，解决跨域
+</span></span><span class="line"><span class="cl">域名/路径                resHeaders://{&#34;access-control-allow-origin&#34;:&#34;*&#34;}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>规则到底有没有命中，看两处就够：curl 返回的 <code>server: Whistle</code>，以及 Overview 面板底部的 <code>All Rules</code>。</p></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-11-04</span>
+            </div>
+            <div class="post-info-license"></div>
+        </div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-title="使用 Whistle 拦截接口并模拟后端响应" data-hashtags="Whistle,Mock,代理,前端开发"><i class="fab fa-twitter fa-fw"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-hashtag="Whistle"><i class="fab fa-facebook-square fa-fw"></i></a><a href="javascript:void(0);" title="分享到 Pinterest" data-sharer="pinterest" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-description="用 Whistle 把指定接口的请求拦截在本机，直接返回模拟的 JSON 响应：安装启动、准备 mock 数据、配置规则、curl 与浏览器验证、接入本地前端项目，以及踩坑记录。"><i class="fab fa-pinterest fa-fw"></i></a><a href="javascript:void(0);" title="分享到 Reddit" data-sharer="reddit" data-url="http://leoyim.cn/whistle-mock-tutorial/"><i class="fab fa-reddit fa-fw"></i></a><a href="javascript:void(0);" title="分享到 Flipboard" data-sharer="flipboard" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-title="使用 Whistle 拦截接口并模拟后端响应"><i class="fab fa-flipboard fa-fw"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-title="使用 Whistle 拦截接口并模拟后端响应"><i class="fab fa-weibo fa-fw"></i></a><a href="javascript:void(0);" title="分享到 百度" data-sharer="baidu" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-title="使用 Whistle 拦截接口并模拟后端响应"><i data-svg-src="https://cdn.jsdelivr.net/npm/simple-icons@2.14.0/icons/baidu.svg"></i></a><a href="javascript:void(0);" title="分享到 Evernote" data-sharer="evernote" data-url="http://leoyim.cn/whistle-mock-tutorial/" data-title="使用 Whistle 拦截接口并模拟后端响应"><i class="fab fa-evernote fa-fw"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw"></i>&nbsp;<a href="/tags/whistle/">Whistle</a>,&nbsp;<a href="/tags/mock/">Mock</a>,&nbsp;<a href="/tags/%E4%BB%A3%E7%90%86/">代理</a>,&nbsp;<a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/">前端开发</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/jev-ai-analysis/" class="prev" rel="prev" title="Jev AI 决策模型深度分析报告"><i class="fas fa-angle-left fa-fw"></i>Jev AI 决策模型深度分析报告</a></div>
+</div>
+<div id="comments"><div id="disqus_thread" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
+            </noscript></div></article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.107.0">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.10"><i class="far fa-kiss-wink-heart fa-fw"></i> LoveIt</a>
+                </div><div class="footer-line"><i class="far fa-copyright fa-fw"></i><span itemprop="copyrightYear">2019 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="mailto:leo.yanwb@outlook.com" target="_blank">leoyim</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span><span class="icp-splitter">&nbsp;|&nbsp;</span><br class="icp-br"/>
+                    <span class="icp"><a href='http://beian.miit.gov.cn/'>豫ICP备2023037428号-1</a></span></div>
+        </div>
+        <script>
+            daovoice('init', {
+            app_id: "b3166d69"
+            });
+            daovoice('update');
+        </script>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw"></i>
+            </a>
+        </div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/css/lightgallery.min.css"><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/object-fit-images@3.2.4/dist/ofi.min.js"></script><script type="text/javascript" src="https://leoyim.disqus.com/embed.js" defer></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/smooth-scroll@16.1.3/dist/smooth-scroll.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/autocomplete.js@0.37.1/dist/autocomplete.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lunr@2.3.8/lunr.min.js"></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.ed0a27121ddab004060c9428cdccae61.js" integrity="md5-7QonEh3asAQGDJQozcyuYQ=="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.bd8aa7ccc041e7cca817ad32e2a73110.js" integrity="md5-vYqnzMBB58yoF60y4qcxEA=="></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.2.2/lazysizes.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/twemoji@13.0.0/dist/twemoji.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/js/lightgallery.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lg-thumbnail.js@1.2.0/dist/lg-thumbnail.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lg-zoom.js@1.2.0/dist/lg-zoom.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clipboard@2.0.6/dist/clipboard.min.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sharer.js@0.4.0/sharer.min.js"></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":1000},"comment":{},"lightGallery":{"actualSize":false,"exThumbImage":"data-thumbnail","hideBarsDelay":2000,"selector":".lightgallery","speed":400,"thumbContHeight":80,"thumbWidth":80,"thumbnail":true},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"},"twemoji":true};</script><script type="text/javascript" src="/js/theme.min.7bc7989e979c4a19d97db3ab311a80fe.js" integrity="md5-e8eYnpecShnZfbOrMRqA/g=="></script></body>
+</html>

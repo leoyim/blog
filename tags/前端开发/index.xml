@@ -1,0 +1,476 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>前端开发 - 标签 - LeoYim&#39;s Blog</title>
+        <link>http://leoyim.cn/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/</link>
+        <description>前端开发 - 标签 - LeoYim&#39;s Blog</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>leo.yanwb@outlook.com (leoyim)</managingEditor>
+            <webMaster>leo.yanwb@outlook.com (leoyim)</webMaster><copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright><lastBuildDate>Wed, 04 Nov 2026 10:00:00 &#43;0800</lastBuildDate><atom:link href="http://leoyim.cn/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" rel="self" type="application/rss+xml" /><item>
+    <title>使用 Whistle 拦截接口并模拟后端响应</title>
+    <link>http://leoyim.cn/whistle-mock-tutorial/</link>
+    <pubDate>Wed, 04 Nov 2026 10:00:00 &#43;0800</pubDate>
+    <author>作者</author>
+    <guid>http://leoyim.cn/whistle-mock-tutorial/</guid>
+    <description><![CDATA[<h2 id="前言">前言</h2>
+<p>目标接口是 <code>http://baidu.com/getWeather?date=2026-11-04&amp;city=beijing</code>，要的效果是请求打到 whistle 就停住，直接吐回北京 2026-11-04 的天气 JSON。</p>
+<p>下面每条命令和每张截图都是在本机跑出来的。中途踩了几个坑，单独记在第 6 节。</p>
+<h2 id="0-环境与基本命令">0. 环境与基本命令</h2>
+<ul>
+<li>Windows 11，</li>
+<li>Node.js v22.22.2，</li>
+<li>whistle 2.10.13，版本差异界面细节可能会有出入。</li>
+</ul>
+<p><code>w2</code> 的常用子命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>w2 start</code></td>
+<td>后台启动，关掉终端也还在跑</td>
+</tr>
+<tr>
+<td><code>w2 run</code></td>
+<td>前台启动，日志直接打到终端，Ctrl+C 结束</td>
+</tr>
+<tr>
+<td><code>w2 stop</code></td>
+<td>停掉后台进程</td>
+</tr>
+<tr>
+<td><code>w2 restart</code></td>
+<td>重启。改过配置或装过插件之后用</td>
+</tr>
+<tr>
+<td><code>w2 status</code></td>
+<td>看进程在不在、监听哪个端口</td>
+</tr>
+<tr>
+<td><code>w2 proxy</code></td>
+<td>把系统代理指到 whistle，<code>w2 proxy 0</code> 关掉</td>
+</tr>
+<tr>
+<td><code>w2 ca</code></td>
+<td>装根证书，需要解 HTTPS 时才用</td>
+</tr>
+<tr>
+<td><code>w2 install &lt;插件名&gt;</code></td>
+<td>装插件，<code>uninstall</code> 是卸</td>
+</tr>
+</tbody>
+</table>
+<p>默认端口 8899，管理界面在 <code>http://127.0.0.1:8899/</code>。端口被占了就 <code>w2 start -p 9000</code> 换一个，之后 curl、浏览器代理、前端 proxy 配置里的端口都得跟着改。</p>
+<p>启动时还有几个参数偶尔用得上：<code>-S &lt;目录&gt;</code> 换配置存储位置，<code>-n 用户名 -w 密码</code> 给管理界面加登录（默认没有密码，局域网里谁都能进）。</p>
+<h2 id="1-安装并启动">1. 安装并启动</h2>
+<p>Whistle 是个 Node.js 写的本地代理，装完就能用，不需要后端配合。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm i -g whistle   <span class="c1"># 约 10 秒</span>
+</span></span><span class="line"><span class="cl">w2 --version       <span class="c1"># 2.10.13</span>
+</span></span><span class="line"><span class="cl">w2 start
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>启动成功后终端会打印可访问地址：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">[i] Whistle@2.10.13 started
+</span></span><span class="line"><span class="cl">[i] 1. Use your device to visit these URLs and note which one works:
+</span></span><span class="line"><span class="cl">       http://127.0.0.1:8899/
+</span></span><span class="line"><span class="cl">       ...
+</span></span><span class="line"><span class="cl">[i] 2. Set your device&#39;s HTTP PROXY to the working IP &amp; PORT(8899)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>浏览器打开 <code>http://127.0.0.1:8899/</code>，长这样就是起来了：</p>
+<p></p>
+<p>左边四个入口。Network 是抓包列表，走过代理的请求都落在这儿；Rules 是规则配置，这次要动的就是它；Values 存变量和常量；最后一个是插件管理。</p>
+<h2 id="2-准备模拟数据">2. 准备模拟数据</h2>
+<p>新建一个 JSON 文件，内容就是假后端要返回的东西。放在 <code>mock/weather.json</code>：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;code&#34;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;message&#34;</span><span class="p">:</span> <span class="s2">&#34;success&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;data&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;city&#34;</span><span class="p">:</span> <span class="s2">&#34;beijing&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;cityName&#34;</span><span class="p">:</span> <span class="s2">&#34;北京&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;date&#34;</span><span class="p">:</span> <span class="s2">&#34;2026-11-04&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;week&#34;</span><span class="p">:</span> <span class="s2">&#34;星期三&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;weather&#34;</span><span class="p">:</span> <span class="s2">&#34;晴&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;weatherCode&#34;</span><span class="p">:</span> <span class="s2">&#34;100&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;temperature&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;current&#34;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;high&#34;</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;low&#34;</span><span class="p">:</span> <span class="mi">-2</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;unit&#34;</span><span class="p">:</span> <span class="s2">&#34;℃&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;humidity&#34;</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;wind&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;direction&#34;</span><span class="p">:</span> <span class="s2">&#34;西北风&#34;</span><span class="p">,</span> <span class="nt">&#34;scale&#34;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="nt">&#34;speed&#34;</span><span class="p">:</span> <span class="mi">12</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;aqi&#34;</span><span class="p">:</span> <span class="p">{</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="mi">65</span><span class="p">,</span> <span class="nt">&#34;level&#34;</span><span class="p">:</span> <span class="s2">&#34;良&#34;</span><span class="p">,</span> <span class="nt">&#34;pm25&#34;</span><span class="p">:</span> <span class="mi">42</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;sunrise&#34;</span><span class="p">:</span> <span class="s2">&#34;06:47&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;sunset&#34;</span><span class="p">:</span> <span class="s2">&#34;17:12&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;tips&#34;</span><span class="p">:</span> <span class="s2">&#34;昼夜温差较大，早晚注意保暖；空气质量良，适合户外活动。&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;whistle-mock&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;mock&#34;</span><span class="p">:</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>存盘时注意编码选 UTF-8，否则中文会乱。后面规则里要用绝对路径引用它。</p>
+<h2 id="3-配置拦截规则">3. 配置拦截规则</h2>
+<h3 id="31-打开-rules-面板">3.1 打开 Rules 面板</h3>
+<p>点左侧 Rules。第一次进来顶部有一条黄色提示条，让你开启 HTTPS 抓包。这次全程走 HTTP，点 Got it 关掉就行。</p>
+<p>面板分三块：左边是规则文件列表，自带一个 <code>Default</code>；右边是编辑区；顶部工具栏有 <code>ON</code>（全局开关）、<code>Import</code>、<code>Export</code>、<code>Save</code>、<code>Create</code>、<code>Rename</code>、<code>Delete</code>。</p>
+<h3 id="32-新建一个规则文件">3.2 新建一个规则文件</h3>
+<p>点 Create，输入文件名 <code>mock-weather</code>，回车。左栏会多出这个文件，并且自动选中。</p>
+<p>我没直接用 <code>Default</code>。实测它的启用状态不可靠，<code>enabledCount</code> 是 0，规则存进去也不生效。新建一个名字清楚的规则文件更稳，顺便也方便按项目区分。</p>
+<h3 id="33-写规则">3.3 写规则</h3>
+<p>在右边编辑区输入（一行一条）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">baidu.com/getWeather file://E:/WorkBuddy/2026-11-04-09-57-42/whistle-mock-demo/mock/weather.json
+</span></span><span class="line"><span class="cl">weather.mock.test/getWeather file://E:/WorkBuddy/2026-11-04-09-57-42/whistle-mock-demo/mock/weather.json
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>第二行是留给浏览器验证的备用域名，原因见 6.4，不需要可以删。</p>
+<p></p>
+<p>语法就两段：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;匹配模式&gt;  &lt;协议&gt;://&lt;参数&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>本例取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>匹配模式</td>
+<td><code>baidu.com/getWeather</code></td>
+<td>域名加路径。不写协议头，也不写 query</td>
+</tr>
+<tr>
+<td>协议</td>
+<td><code>file://</code></td>
+<td>拿本地文件当响应体</td>
+</tr>
+<tr>
+<td>参数</td>
+<td><code>E:/.../weather.json</code></td>
+<td>绝对路径，Windows 下用正斜杠</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-保存">3.4 保存</h3>
+<p>点 Save。保存后左上角计数会变成 <code>Enabled Rules (1)</code>。</p>
+<p></p>
+<p>这步最容易漏。写完不点 Save，内容只留在浏览器内存里，代理那边一点反应都没有。</p>
+<h2 id="4-验证">4. 验证</h2>
+<p>别急着看浏览器，先用 <code>curl</code> 强制走代理发一次，这样能排除掉浏览器自己的协议升级行为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">curl -x http://127.0.0.1:8899 -i <span class="s2">&#34;http://baidu.com/getWeather?date=2026-11-04&amp;city=beijing&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>本机实测输出：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">HTTP/1.1 200 OK
+</span></span><span class="line"><span class="cl">server: Whistle
+</span></span><span class="line"><span class="cl">content-type: application/json; charset=utf-8
+</span></span><span class="line"><span class="cl">content-length: 686
+</span></span><span class="line"><span class="cl">Connection: keep-alive
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">  &#34;code&#34;: 0,
+</span></span><span class="line"><span class="cl">  &#34;message&#34;: &#34;success&#34;,
+</span></span><span class="line"><span class="cl">  &#34;data&#34;: {
+</span></span><span class="line"><span class="cl">    &#34;city&#34;: &#34;beijing&#34;,
+</span></span><span class="line"><span class="cl">    &#34;cityName&#34;: &#34;北京&#34;,
+</span></span><span class="line"><span class="cl">    &#34;date&#34;: &#34;2026-11-04&#34;,
+</span></span><span class="line"><span class="cl">    &#34;week&#34;: &#34;星期三&#34;,
+</span></span><span class="line"><span class="cl">    &#34;weather&#34;: &#34;晴&#34;,
+</span></span><span class="line"><span class="cl">    ...
+</span></span><span class="line"><span class="cl">  }
+</span></span><span class="line"><span class="cl">}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这里有三个地方能说明请求根本没出去：状态码是 200（真实 baidu 的这个路径返回 404 或 301）；响应头是 <code>server: Whistle</code>，不是 <code>server: bfe/...</code>；<code>content-type</code> 是 <code>application/json</code>，whistle 按 <code>.json</code> 后缀自己推断的，没手动设。</p>
+<h3 id="41-抓包列表">4.1 抓包列表</h3>
+<p>切到 Network，列表里会出现这条请求：</p>
+<p></p>
+<p>看 <code>ServerIP</code> 列，值是 <code>127.0.0.1</code>。真实请求这里会是远端服务器 IP。</p>
+<h3 id="42-看命中的规则">4.2 看命中的规则</h3>
+<p>点中这一行，右侧 Overview 面板底部有 <code>All Rules</code>：</p>
+<p></p>
+<p>里面能看到 <code>Status Code: 200</code>、<code>Server IP: 127.0.0.1</code>、<code>Response Body: 686</code>（和文件字节数对得上），以及 <code>rule: baidu.com/getWeather file://...</code>，后面标着 <code>From File: mock-weather</code>。</p>
+<p>规则没生效时这一栏是空的，所以它比看浏览器靠谱。</p>
+<h3 id="43-响应原文">4.3 响应原文</h3>
+<p>切到 Inspectors，请求原文和响应原文都在，连响应头带完整 JSON：</p>
+<p></p>
+<h3 id="44-浏览器">4.4 浏览器</h3>
+<p>把浏览器代理指到 <code>127.0.0.1:8899</code>，直接访问接口地址，页面会把模拟的 JSON 渲染出来：</p>
+<p></p>
+<p>截图里访问的是 <code>http://weather.mock.test/getWeather</code>，不是 baidu.com。因为 <code>baidu.com</code> 在 Chrome 的 HSTS 预载列表里，浏览器会强行把它升级成 https，纯 HTTP 规则就命中不了。绕法见 6.4。</p>
+<h2 id="5-让本地前端项目走-whistle">5. 让本地前端项目走 whistle</h2>
+<p>规则配好了，但前端 dev server 不走代理的话，请求还是能绕过去直达后端。两种接法。</p>
+<h3 id="方案-adev-server-转发到-whistle">方案 A：dev server 转发到 whistle</h3>
+<p>以 Vite 为例：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="c1">// vite.config.ts
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="kr">export</span> <span class="k">default</span> <span class="nx">defineConfig</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">server</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">proxy</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="s1">&#39;/api&#39;</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">target</span><span class="o">:</span> <span class="s1">&#39;http://127.0.0.1:8899&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">changeOrigin</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span>   <span class="c1">// 关键，别让 Host 被改写
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>      <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><code>changeOrigin: false</code> 这个别改。它保证 whistle 收到的 Host 还是 <code>localhost:5173</code>，你写的规则才能和浏览器地址栏里的 URL 对上。设成 <code>true</code> 之后 Host 变成 <code>127.0.0.1:8899</code>，规则全线失配。</p>
+<h3 id="方案-b浏览器或系统代理">方案 B：浏览器或系统代理</h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">w2 proxy                    <span class="c1"># 一键设置系统代理</span>
+</span></span><span class="line"><span class="cl">w2 proxy <span class="s2">&#34;127.0.0.1:8899&#34;</span>    <span class="c1"># 指定地址</span>
+</span></span><span class="line"><span class="cl">w2 proxy <span class="m">0</span>                   <span class="c1"># 关闭系统代理</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>可以再配个 SwitchyOmega 或 ZeroOmega，只代理目标域名。全局代理的话你所有流量都会灌进 whistle，抓包列表很快就没法看了。</p>
+<h2 id="6-踩过的坑">6. 踩过的坑</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>现象</th>
+<th>根因</th>
+<th>解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>w2 start</code> 显示 started，但 <code>w2 status</code> 说没实例，8899 也没监听</td>
+<td>守护进程被回收了</td>
+<td>改用 <code>w2 run</code> 前台跑，或者换普通终端执行 <code>w2 start</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>curl http://127.0.0.1:8899</code> 返回 502 <code>upstream connect failed</code></td>
+<td>系统里有 <code>HTTP_PROXY</code> 环境变量，请求被转给了别的代理</td>
+<td>加 <code>--noproxy '*'</code>，或 <code>unset http_proxy https_proxy</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>规则写成 <code>baidu.com/getWeather*</code> 反而匹配不上</td>
+<td>2.10.13 下路径尾部加 <code>*</code> 会让 query 部分匹配失败。不加通配符时，路径规则本来就会忽略 query</td>
+<td>直接写 <code>域名/路径</code>，别加 <code>*</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>curl 里生效，浏览器访问却是真实 404</td>
+<td><code>baidu.com</code> 被浏览器按 HSTS 升级成 https，whistle 只做隧道透传不解密，HTTP 规则命中不了</td>
+<td>换非 HSTS 域名验证（<code>weather.mock.test</code>）；或者开启 Enable HTTPS 并装 whistle 根证书</td>
+</tr>
+<tr>
+<td>5</td>
+<td>规则存了，<code>init</code> 接口也读到了，请求就是不生效</td>
+<td>规则文件处于未启用状态，<code>Enabled Rules (0)</code></td>
+<td>新建自己的规则文件并 Save，确认左上角计数 ≥ 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>找不到规则存哪</td>
+<td>2.10.x 把数据目录挪到了 <code>.WhistleAppData</code></td>
+<td><code>C:\Users\&lt;用户名&gt;\.WhistleAppData\.whistle\rules\files\</code>，文件形如 <code>0.mock-weather</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>前端 <code>fetch</code> 报跨域</td>
+<td>mock 响应默认不带 CORS 头</td>
+<td>规则后面追加 <code>resHeaders://{&quot;access-control-allow-origin&quot;:&quot;*&quot;}</code></td>
+</tr>
+</tbody>
+</table>
+<p>第 4 条还有个前因：whistle 自己也会把已知 HSTS 站点的 HTTP 请求 307 到 HTTPS。所以用 curl 验证永远最省事，它不会自作聪明改协议。</p>
+<h2 id="7-切回真实后端">7. 切回真实后端</h2>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>临时停用某条规则</td>
+<td>行首加 <code>#</code> 注释掉，Save</td>
+</tr>
+<tr>
+<td>全局停用</td>
+<td>点 Rules 工具栏的 <code>ON</code> 切成 <code>OFF</code></td>
+</tr>
+<tr>
+<td>完全不走代理</td>
+<td><code>w2 proxy 0</code>，前端删掉 <code>server.proxy</code></td>
+</tr>
+<tr>
+<td>停掉 whistle</td>
+<td><code>w2 stop</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-速查">8. 速查</h2>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 安装与启动</span>
+</span></span><span class="line"><span class="cl">npm i -g whistle
+</span></span><span class="line"><span class="cl">w2 start                                   <span class="c1"># 或 w2 run 前台调试</span>
+</span></span><span class="line"><span class="cl">w2 ca                                      <span class="c1"># 要抓 HTTPS 时才装根证书</span>
+</span></span><span class="line"><span class="cl">w2 proxy                                   <span class="c1"># 设置系统代理</span>
+</span></span><span class="line"><span class="cl">w2 proxy <span class="m">0</span>                                 <span class="c1"># 关闭系统代理</span>
+</span></span><span class="line"><span class="cl">w2 stop
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 验证，记得绕开系统代理变量</span>
+</span></span><span class="line"><span class="cl">curl --noproxy <span class="s1">&#39;*&#39;</span> -x http://127.0.0.1:8899 <span class="s2">&#34;http://目标域名/接口路径?参数&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>规则写法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># 静态文件
+</span></span><span class="line"><span class="cl">域名/路径                file:///绝对路径/xxx.json
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"># 内联响应体 + 状态码 + 延迟
+</span></span><span class="line"><span class="cl">域名/路径                resBody://{变量名} statusCode://500 reqDelay://800
+</span></span><span class="line"><span class="cl">域名/路径                resType://json resBody://(直接写内容)
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"># 只改响应头，解决跨域
+</span></span><span class="line"><span class="cl">域名/路径                resHeaders://{&#34;access-control-allow-origin&#34;:&#34;*&#34;}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>规则到底有没有命中，看两处就够：curl 返回的 <code>server: Whistle</code>，以及 Overview 面板底部的 <code>All Rules</code>。</p>]]></description>
+</item></channel>
+</rss>
